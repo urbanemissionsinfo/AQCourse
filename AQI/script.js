@@ -83,20 +83,41 @@ function renderSub(){
   P.map(p=>{const x=r.find(y=>y.p===p),hit=x&&x.state==="ok"?x.seg:null;
    return `<tr><td><b>${p.n}</b> (${p.u})</td>${BP[p.k].map(b=>`<td class="${hit&&hit[0]===b[0]?"hit":""}">${b[0]}–${b[1]}</td>`).join("")}</tr>`}).join("")+"</tbody>";
 }
+let aqiTimers=[];
 function renderAQI(){
+ aqiTimers.forEach(clearTimeout);aqiTimers=[];
  const r=read(),v=validity(r);
  if(!v.ok.length){$("#aqiOut").innerHTML='<div class="note warn">Enter concentrations in Step 1 to see your AQI.</div>';$("#cats").innerHTML="";return}
  const top=v.ok.reduce((a,b)=>b.I>a.I?b:a),c=cat(top.I);
  const ties=v.ok.filter(x=>x.I===top.I&&x!==top).map(x=>x.p.n);
  let h=v.valid?"":`<div class="note warn">Not a valid AQI by CPCB rules (need 3+ pollutants including PM2.5 or PM10, each with 16+ hours of data). Shown for learning only.</div>`;
- h+=`<div class="result" style="background:${c.c};color:${c.t}"><div class="num">${top.I}</div><div><div class="lab">${c.l}</div>
+ const grid=[0,50,100,200,300,400,500].map(g=>`<div class="gl" style="bottom:${g/5}%"><span>${g}</span></div>`).join("");
+ const cols=v.ok.map((x,i)=>{const k=cat(x.I);return `<div class="col${x.I===top.I?" win":""}" style="--h:${Math.max(x.I/5,1)}%;--d:${i*110}ms">
+  <div class="val">${x.I}</div><div class="vb" style="background:${k.c}"></div><div class="nm">${x.p.n}</div></div>`}).join("");
+ h+=`<div class="chartbar"><h3 style="margin:0">Compare the sub-indices</h3><button class="btn ghost sm" id="replay">↻ Replay</button></div>
+ <div class="plot" id="plot"><div class="grid-l">${grid}</div><div class="maxline" style="bottom:${top.I/5}%"><span>MAX = ${top.I}</span></div><div class="cols">${cols}</div></div>
+ <div id="reveal" class="reveal">
+ <div class="result" style="background:${c.c};color:${c.t}"><div class="num" id="num" data-v="${top.I}">0</div><div><div class="lab">${c.l}</div>
  <p>Prominent pollutant: <b>${top.p.n}</b>${ties.length?` (tied with ${ties.join(", ")})`:""}</p><p>${c.h}.</p></div></div>
- <div class="scale">${CATS.map(k=>`<div style="flex:${k.hi-k.lo+(k.lo?1:1)};background:${k.c}"></div>`).join("")}<span class="pin" style="left:${Math.min(top.I,500)/5}%">${top.I}</span></div>
- <h3>Sub-indices side by side</h3>`+
- v.ok.slice().sort((a,b)=>b.I-a.I).map(x=>{const k=cat(x.I);return `<div style="display:grid;grid-template-columns:90px 1fr 40px;gap:.6rem;align-items:center;margin:.35rem 0"><b>${x.p.n}</b><div class="bar" style="grid-column:auto"><i style="width:${x.I/5}%;background:${k.c}"></i></div><span>${x.I}</span></div>`}).join("")+
- `<p class="small">Formula: AQI = max(${v.ok.map(x=>x.I).join(", ")}) = ${top.I}</p>`;
+ <div class="scale">${CATS.map(k=>`<div style="flex:${k.hi-k.lo+1};background:${k.c}"></div>`).join("")}<span class="pin" style="left:${Math.min(top.I,500)/5}%">${top.I}</span></div>
+ <p class="small">Formula: AQI = max(${v.ok.map(x=>x.I).join(", ")}) = ${top.I}</p></div>`;
  $("#aqiOut").innerHTML=h;
  $("#cats").innerHTML=CATS.map(k=>`<div class="cat ${k===c?"on":""}" style="background:${k.c};color:${k.t}"><b>${k.l} (${k.lo}–${k.hi})</b><span>${k.h}</span></div>`).join("");
+ $("#replay").onclick=()=>playAQI(top.I);
+ playAQI(top.I);
+}
+function playAQI(target){
+ aqiTimers.forEach(clearTimeout);aqiTimers=[];
+ const plot=$("#plot"),rev=$("#reveal"),num=$("#num");if(!plot)return;
+ plot.className="plot";rev.className="reveal";num.textContent="0";
+ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const at=(ms,f)=>still?f():aqiTimers.push(setTimeout(f,ms));
+ at(60,()=>plot.classList.add("grow"));
+ at(1500,()=>plot.classList.add("line"));
+ at(2300,()=>plot.classList.add("pick"));
+ at(2800,()=>{rev.classList.add("on");
+  if(still){num.textContent=target;return}
+  const t0=performance.now();(function s(t){const p=Math.min((t-t0)/900,1);num.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)})(t0)});
 }
 function go(i){
  document.querySelectorAll(".tab").forEach((t,j)=>t.classList.toggle("active",j===i));
