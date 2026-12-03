@@ -1,0 +1,127 @@
+sensor_id,sensor_name,location_id,location_name,country,timezone,latitude,longitude
+6,pm10 µg/m³,3,NMA - Nima,Ghana,Africa/Accra,5.58389,-0.19968
+5,pm25 µg/m³,3,NMA - Nima,Ghana,Africa/Accra,5.58389,-0.19968
+7,pm10 µg/m³,4,NMT - Nima,Ghana,Africa/Accra,5.58165,-0.19898
+8,pm25 µg/m³,4,NMT - Nima,Ghana,Africa/Accra,5.58165,-0.19898
+10,pm10 µg/m³,5,JTA - Jamestown,Ghana,Africa/Accra,5.5401139,-0.2103972
+9,pm25 µg/m³,5,JTA - Jamestown,Ghana,Africa/Accra,5.5401139,-0.2103972
+11,pm10 µg/m³,6,ADT - Asylum Down,Ghana,Africa/Accra,5.570722,-0.2120555
+12,pm25 µg/m³,6,ADT - Asylum Down,Ghana,Africa/Accra,5.570722,-0.2120555
+14,pm10 µg/m³,7,ADEPA - Asylum Down,Ghana,Africa/Accra,5.567833,-0.2040278
+13,pm25 µg/m³,7,ADEPA - Asylum Down,Ghana,Africa/Accra,5.567833,-0.2040278
+16,pm10 µg/m³,8,ADA - Asylum Down,Ghana,Africa/Accra,5.566722,-0.2077778
+15,pm25 µg/m³,8,ADA - Asylum Down,Ghana,Africa/Accra,5.566722,-0.2077778
+17,pm10 µg/m³,9,ELC - East Legon,Ghana,Africa/Accra,5.6335571,-0.1651875
+18,pm25 µg/m³,9,ELC - East Legon,Ghana,Africa/Accra,5.6335571,-0.1651875
+20,pm10 µg/m³,10,ELT - East Legon,Ghana,Africa/Accra,5.6408995,-0.1695437
+19,pm25 µg/m³,10,ELT - East Legon,Ghana,Africa/Accra,5.6408995,-0.1695437
+22,pm10 µg/m³,11,ELA - East Legon,Ghana,Africa/Accra,5.6408137,-0.1579063
+21,pm25 µg/m³,11,ELA - East Legon,Ghana,Africa/Accra,5.6408137,-0.1579063
+30469,pm25 µg/m³,9764,US Diplomatic Post: Accra,Ghana,Africa/Accra,5.579447,-0.170699
+2087978,no2 ppm,947129,ARJWQ6WV,Ghana,Africa/Accra,5.651068809036082,-0.18585528584023492
+2087971,pm1 µg/m³,947129,ARJWQ6WV,Ghana,Africa/Accra,5.651068809036082,-0.18585528584023492
+2087966,pm10 µg/m³,947129,ARJWQ6WV,Ghana,Africa/Accra,5.651068809036082,-0.18585528584023492
+2087968,pm25 µg/m³,947129,ARJWQ6WV,Ghana,Africa/Accra,5.651068809036082,-0.18585528584023492
+5244148,temperature c,947129,ARJWQ6WV,Ghana,Africa/Accra,5.651068809036082,-0.18585528584023492
+5244149,temperature f,947129,ARJWQ6WV,Ghana,Africa/Accra,5.651068809036082,-0.18585528584023492
+2087876,no2 ppm,947145,ANHLHLNJ,Ghana,Africa/Accra,5.651068809036082,-0.18585528584023492
+2087894,pm1 µg/m³,947145,ANHLHLNJ,Ghana,Africa/Accra,5.651068809036082,-0.18585528584023492
+2087888,pm10 µg/m³,947145,ANHLHLNJ,Ghana,Africa/Accra,5.651068809036082,-0.18585528584023492
+2087893,pm25 µg/m³,947145,ANHLHLNJ,Ghana,Africa/Accra,5.651068809036082,-0.18585528584023492
+5244155,temperature f,947145,ANHLHLNJ,Ghana,Africa/Accra,5.651068809036082,-0.18585528584023492
+5244154,temperature c,947145,ANHLHLNJ,Ghana,Africa/Accra,5.651068809036082,-0.18585528584023492
+9179775,pm1 µg/m³,1236045,Physics Department-UG-Accra/CAOA-UESD,Ghana,Africa/Accra,5.651,-0.186
+9179777,pm10 µg/m³,1236045,Physics Department-UG-Accra/CAOA-UESD,Ghana,Africa/Accra,5.651,-0.186
+6530278,pm25 µg/m³,1236045,Physics Department-UG-Accra/CAOA-UESD,Ghana,Africa/Accra,5.651,-0.186
+9179767,relativehumidity %,1236045,Physics Department-UG-Accra/CAOA-UESD,Ghana,Africa/Accra,5.651,-0.186
+6530272,temperature c,1236045,Physics Department-UG-Accra/CAOA-UESD,Ghana,Africa/Accra,5.651,-0.186
+9179771,um003 particles/cm³,1236045,Physics Department-UG-Accra/CAOA-UESD,Ghana,Africa/Accra,5.651,-0.186
+7971323,pm1 µg/m³,2453497,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7979564,pm1 µg/m³,2453497,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7979610,pm10 µg/m³,2453497,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7971348,pm10 µg/m³,2453497,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7897442,pm25 µg/m³,2453497,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7972618,relativehumidity %,2453497,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7897449,temperature c,2453497,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7972611,um003 particles/cm³,2453497,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7979656,pm1 µg/m³,2453500,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7971074,pm1 µg/m³,2453500,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7979625,pm10 µg/m³,2453500,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7971325,pm10 µg/m³,2453500,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7897459,pm25 µg/m³,2453500,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7972654,relativehumidity %,2453500,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7897458,temperature c,2453500,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7972658,um003 particles/cm³,2453500,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7979661,pm1 µg/m³,2453501,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7971355,pm1 µg/m³,2453501,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7979615,pm10 µg/m³,2453501,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7971309,pm10 µg/m³,2453501,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7897457,pm25 µg/m³,2453501,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7972621,relativehumidity %,2453501,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7897455,temperature c,2453501,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+7972657,um003 particles/cm³,2453501,Afri-SET,Ghana,Africa/Accra,5.653842319123899,-0.18587458123045222
+10330991,pm25 µg/m³,3025580,Dansoman Roundabout ,Ghana,Africa/Accra,5.55851,-0.26448
+10331000,pm25 µg/m³,3025581,Kwashieman Presby Church ,Ghana,Africa/Accra,5.59389,-0.26877
+10330999,pm25 µg/m³,3025582,West Hills Mall,Ghana,Africa/Accra,5.54579,-0.34229
+10330997,pm25 µg/m³,3025583,Ashaley Botwe School Junction,Ghana,Africa/Accra,5.67614,-0.12412
+10330996,pm25 µg/m³,3025584,37 Lorry Station ,Ghana,Africa/Accra,5.58892,-0.17964
+10331004,pm25 µg/m³,3025585,Graphic Road,Ghana,Africa/Accra,5.55895,-0.22526
+10331005,pm25 µg/m³,3025586,Lapaz Intersection ,Ghana,Africa/Accra,5.60724,-0.24896
+10331003,pm25 µg/m³,3025587,Madina Zongo Junction ,Ghana,Africa/Accra,5.6779,-0.17295
+10331001,pm25 µg/m³,3025588,Agbogbloshie ,Ghana,Africa/Accra,5.55147,-0.21927
+10330992,pm25 µg/m³,3025589,Makola ,Ghana,Africa/Accra,5.54848,-0.2072
+10331002,pm25 µg/m³,3025590,Osu Oxford Street,Ghana,Africa/Accra,5.55969,-0.18202
+10330995,pm25 µg/m³,3025591,Nima Market ,Ghana,Africa/Accra,5.58212,-0.19863
+10330998,pm25 µg/m³,3025592,Kaneshie Market ,Ghana,Africa/Accra,5.56608,-0.23548
+10330993,pm25 µg/m³,3025593,Kwame Nkrumah Circle,Ghana,Africa/Accra,5.56936,-0.21404
+10330994,pm25 µg/m³,3025594,Tetteh Quarshie Interchange,Ghana,Africa/Accra,5.61919,-0.17626
+10826686,pm25 µg/m³,3091472,Amasaman ,Ghana,Africa/Accra,5.7031,-0.29954
+13502138,pm1 µg/m³,4946349,Tema Community 3 SSNIT Flat ,Ghana,Africa/Accra,5.620955,-0.0237811
+13502139,pm25 µg/m³,4946349,Tema Community 3 SSNIT Flat ,Ghana,Africa/Accra,5.620955,-0.0237811
+13502140,relativehumidity %,4946349,Tema Community 3 SSNIT Flat ,Ghana,Africa/Accra,5.620955,-0.0237811
+13502141,temperature c,4946349,Tema Community 3 SSNIT Flat ,Ghana,Africa/Accra,5.620955,-0.0237811
+13502142,um003 particles/cm³,4946349,Tema Community 3 SSNIT Flat ,Ghana,Africa/Accra,5.620955,-0.0237811
+13683852,pm1 µg/m³,5190170,MSC_2Accra25,Ghana,Africa/Accra,5.556,-0.1969
+13683853,pm25 µg/m³,5190170,MSC_2Accra25,Ghana,Africa/Accra,5.556,-0.1969
+13683854,relativehumidity %,5190170,MSC_2Accra25,Ghana,Africa/Accra,5.556,-0.1969
+13683855,temperature c,5190170,MSC_2Accra25,Ghana,Africa/Accra,5.556,-0.1969
+13683856,um003 particles/cm³,5190170,MSC_2Accra25,Ghana,Africa/Accra,5.556,-0.1969
+14359598,pm25 µg/m³,6092970,Ashiaman Market Area ,Ghana,Africa/Accra,5.68844,-0.02933
+14359599,pm25 µg/m³,6092971,Tema Community Center,Ghana,Africa/Accra,5.58864,-0.26867
+15413305,pm25 µg/m³,6235651,"Printex Junction, Spintex Rd",Ghana,Africa/Accra,5.64031,-0.11971
+15872035,pm25 µg/m³,6297279,Lartebiokorshie Cluster of Schools,Ghana,Africa/Accra,5.55418,-0.23912
+15872036,pm25 µg/m³,6297280,Dzorwulu Fidelity Bank ,Ghana,Africa/Accra,5.61045,-0.20476
+15872033,pm25 µg/m³,6297281,Mataheko PIWC,Ghana,Africa/Accra,5.57248,-0.25041
+15872034,pm25 µg/m³,6297282,Okponglo Junction,Ghana,Africa/Accra,5.64055,-0.17837
+15905130,pm25 µg/m³,6301617,Spintex Road (China Marble Town),Ghana,Africa/Accra,5.64031,-0.12164
+15905127,pm25 µg/m³,6301618,"Aviation Road, Adenta",Ghana,Africa/Accra,5.68842,-0.14808
+15905124,pm25 µg/m³,6301619,"Jungle Avenue, A & C Mall",Ghana,Africa/Accra,5.64213,-0.15173
+15905131,pm25 µg/m³,6301622,Pantang Hospital,Ghana,Africa/Accra,5.71444,-0.18743
+15913720,pm25 µg/m³,6302787,Darkuman Christian Complex School,Ghana,Africa/Accra,5.59022,-0.25668
+15913719,pm25 µg/m³,6302788,Dansoman Keep Fit Area,Ghana,Africa/Accra,5.5565,-0.27591
+15913721,pm25 µg/m³,6302789,Dansoman Market,Ghana,Africa/Accra,5.54243,-0.26477
+15913722,pm25 µg/m³,6302790,"Dr. Busia Street, Sakaman",Ghana,Africa/Accra,5.57394,-0.26578
+15914832,pm25 µg/m³,6302944,Abeka Total Filling Station,Ghana,Africa/Accra,5.59794,-0.23359
+15914830,pm25 µg/m³,6302945,Achimota New Station,Ghana,Africa/Accra,5.62081,-0.22561
+15914831,pm25 µg/m³,6302946,Kotobabi Lorry Station,Ghana,Africa/Accra,5.59593,-0.20919
+15915116,pm25 µg/m³,6302989,Tesano Police Station,Ghana,Africa/Accra,5.60523,-0.22563
+15915117,pm25 µg/m³,6302990,"Dome Road, Christian Village",Ghana,Africa/Accra,5.63676,-0.21662
+15916831,pm25 µg/m³,6303239,Alajo Market,Ghana,Africa/Accra,5.59122,-0.21689
+15963363,pm25 µg/m³,6309346,Mallam Market,Ghana,Africa/Accra,5.57345,-0.27891
+15963359,pm25 µg/m³,6309347,Mallam Atta Market ,Ghana,Africa/Accra,5.57956,-0.20733
+15963360,pm25 µg/m³,6309348,New Town College,Ghana,Africa/Accra,5.58319,-0.2083
+15963361,pm25 µg/m³,6309349,Flagstaff House Basic School,Ghana,Africa/Accra,5.58262,-0.18587
+15963357,pm25 µg/m³,6309350,Mamobi General Hospital,Ghana,Africa/Accra,5.59187,-0.19959
+15963362,pm25 µg/m³,6309351,"Paloma Hotel, Ring Road Central",Ghana,Africa/Accra,5.57272,-0.20362
+15963358,pm25 µg/m³,6309352,Kawukudi Community Youth Center,Ghana,Africa/Accra,5.59304,-0.1862
+15977313,pm25 µg/m³,6311173,"La Palm Royal Beach Hotel, Labadi",Ghana,Africa/Accra,5.56331,-0.14292
+15977584,pm25 µg/m³,6311211,"Krispat Hearing Center, Pig Farm",Ghana,Africa/Accra,5.59983,-0.19711
+15977583,pm25 µg/m³,6311212,"Burma Hills, Tse Addo",Ghana,Africa/Accra,5.60653,-0.13944
+15998897,pm25 µg/m³,6313991,Black Star Square,Ghana,Africa/Accra,5.54955,-0.19032
+15998898,pm25 µg/m³,6313992,Ridge Hospital,Ghana,Africa/Accra,5.56217,-0.19886
+15998899,pm25 µg/m³,6313993,"+233, North Ridge",Ghana,Africa/Accra,5.57375,-0.19544
+16062454,pm25 µg/m³,6322654,Asylum Down,Ghana,Africa/Accra,5.56618,-0.2057
+16062453,pm25 µg/m³,6322655,Cantonments,Ghana,Africa/Accra,5.58186,-0.16675
+16062452,pm25 µg/m³,6322656,"TED Academy, Banana Inn",Ghana,Africa/Accra,5.54201,-0.25384
+16204170,pm25 µg/m³,6341624,Accra New Town ,Ghana,Africa/Accra,5.58782,-0.20746
+16644413,pm25 µg/m³,6406583,Mpoase Latter Day Saints Church,Ghana,Africa/Accra,5.52641,-0.27068

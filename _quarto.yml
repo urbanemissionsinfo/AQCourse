@@ -22,6 +22,11 @@ book:
     - notebooks/Filling_Gaps_Satellite.ipynb
     - notebooks/Filling_Gaps_Modeling.ipynb
     - notebooks/Source_Apportionment.ipynb
+    - notebooks/Emission_Inventories.ipynb
+    - notebooks/How_many_monitors_needed.ipynb
+    - notebooks/HealthImpacts_LifeExpectancy.ipynb
+    - notebooks/OpenAQ.ipynb
+    - notebooks/ReadingAir.ipynb
 
 format:
   html:

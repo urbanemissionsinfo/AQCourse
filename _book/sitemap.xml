@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://urbanemissionsinfo.github.io/AQCourse/index.html</loc>
-    <lastmod>2026-03-17T06:20:55.801Z</lastmod>
+    <lastmod>2026-12-03T05:24:49.563Z</lastmod>
   </url>
   <url>
     <loc>https://urbanemissionsinfo.github.io/AQCourse/notebooks/Calculating_AQI.html</loc>
@@ -10,11 +10,11 @@
   </url>
   <url>
     <loc>https://urbanemissionsinfo.github.io/AQCourse/notebooks/Plotting_AQI_of_a_City.html</loc>
-    <lastmod>2026-03-11T04:00:08.987Z</lastmod>
+    <lastmod>2026-03-18T10:52:36.880Z</lastmod>
   </url>
   <url>
     <loc>https://urbanemissionsinfo.github.io/AQCourse/notebooks/Air_Quality_Standards.html</loc>
-    <lastmod>2026-03-10T04:30:45.808Z</lastmod>
+    <lastmod>2026-04-29T17:34:36.448Z</lastmod>
   </url>
   <url>
     <loc>https://urbanemissionsinfo.github.io/AQCourse/notebooks/Filling_Gaps_Satellite.html</loc>
@@ -22,10 +22,30 @@
   </url>
   <url>
     <loc>https://urbanemissionsinfo.github.io/AQCourse/notebooks/Filling_Gaps_Modeling.html</loc>
-    <lastmod>2026-03-13T05:06:09.446Z</lastmod>
+    <lastmod>2026-08-19T14:27:05.197Z</lastmod>
   </url>
   <url>
     <loc>https://urbanemissionsinfo.github.io/AQCourse/notebooks/Source_Apportionment.html</loc>
-    <lastmod>2026-03-17T11:56:06.565Z</lastmod>
+    <lastmod>2026-03-18T09:38:24.849Z</lastmod>
+  </url>
+  <url>
+    <loc>https://urbanemissionsinfo.github.io/AQCourse/notebooks/Emission_Inventories.html</loc>
+    <lastmod>2026-03-19T07:29:25.492Z</lastmod>
+  </url>
+  <url>
+    <loc>https://urbanemissionsinfo.github.io/AQCourse/notebooks/How_many_monitors_needed.html</loc>
+    <lastmod>2026-08-03T04:57:12.641Z</lastmod>
+  </url>
+  <url>
+    <loc>https://urbanemissionsinfo.github.io/AQCourse/notebooks/HealthImpacts_LifeExpectancy.html</loc>
+    <lastmod>2026-04-29T18:22:32.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://urbanemissionsinfo.github.io/AQCourse/notebooks/OpenAQ.html</loc>
+    <lastmod>2026-08-08T00:56:37.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://urbanemissionsinfo.github.io/AQCourse/notebooks/ReadingAir.html</loc>
+    <lastmod>2026-10-11T08:01:37.271Z</lastmod>
   </url>
 </urlset>
