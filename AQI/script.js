@@ -91,16 +91,16 @@ function renderAQI(){
  const top=v.ok.reduce((a,b)=>b.I>a.I?b:a),c=cat(top.I);
  const ties=v.ok.filter(x=>x.I===top.I&&x!==top).map(x=>x.p.n);
  let h=v.valid?"":`<div class="note warn">Not a valid AQI by CPCB rules (need 3+ pollutants including PM2.5 or PM10, each with 16+ hours of data). Shown for learning only.</div>`;
- const grid=[0,50,100,200,300,400,500].map(g=>`<div class="gl" style="bottom:${g/5}%"><span>${g}</span></div>`).join("");
- const cols=v.ok.map((x,i)=>{const k=cat(x.I);return `<div class="col${x.I===top.I?" win":""}" style="--h:${Math.max(x.I/5,1)}%;--d:${i*110}ms">
+ const ax=c.hi,grid=[0,50,100,200,300,400,500].filter(g=>g<=ax).map(g=>`<div class="gl" style="bottom:${g/ax*100}%"><span>${g}</span></div>`).join("");
+ const cols=v.ok.map((x,i)=>{const k=cat(x.I);return `<div class="col${x.I===top.I?" win":""}" style="--h:${Math.max(x.I/ax*100,1)}%;--d:${i*110}ms">
   <div class="val">${x.I}</div><div class="vb" style="background:${k.c}"></div><div class="nm">${x.p.n}</div></div>`}).join("");
- h+=`<div class="chartbar"><h3 style="margin:0">Compare the sub-indices</h3><button class="btn ghost sm" id="replay">↻ Replay</button></div>
- <div class="plot" id="plot"><div class="grid-l">${grid}</div><div class="maxline" style="bottom:${top.I/5}%"><span>MAX = ${top.I}</span></div><div class="cols">${cols}</div></div>
+ h+=`<div class="split"><div class="left"><div class="chartbar"><h3 style="margin:0">Compare the sub-indices</h3><button class="btn ghost sm" id="replay">↻ Replay</button></div>
+ <div class="plot" id="plot"><div class="grid-l">${grid}</div><div class="maxline" style="bottom:${top.I/ax*100}%"><span>MAX = ${top.I}</span></div><div class="cols">${cols}</div></div></div>
  <div id="reveal" class="reveal">
  <div class="result" style="background:${c.c};color:${c.t}"><div class="num" id="num" data-v="${top.I}">0</div><div><div class="lab">${c.l}</div>
  <p>Prominent pollutant: <b>${top.p.n}</b>${ties.length?` (tied with ${ties.join(", ")})`:""}</p><p>${c.h}.</p></div></div>
  <div class="scale">${CATS.map(k=>`<div style="flex:${k.hi-k.lo+1};background:${k.c}"></div>`).join("")}<span class="pin" style="left:${Math.min(top.I,500)/5}%">${top.I}</span></div>
- <p class="small">Formula: AQI = max(${v.ok.map(x=>x.I).join(", ")}) = ${top.I}</p></div>`;
+ <p class="small">Formula: AQI = max(${v.ok.map(x=>x.I).join(", ")}) = ${top.I}</p></div></div>`;
  $("#aqiOut").innerHTML=h;
  $("#cats").innerHTML=CATS.map(k=>`<div class="cat ${k===c?"on":""}" style="background:${k.c};color:${k.t}"><b>${k.l} (${k.lo}–${k.hi})</b><span>${k.h}</span></div>`).join("");
  $("#replay").onclick=()=>playAQI(top.I);
