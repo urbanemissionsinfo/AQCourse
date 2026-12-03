@@ -212,3 +212,4 @@ _build
 
 /.quarto/
 **/*.quarto_ipynb
+notebooks/data/GHS_WUP_BUILT_S_E2025_GLOBE_R2025A_54009_1000_V1_0/GHS_WUP_BUILT_S_E2025_GLOBE_R2025A_54009_1000_V1_0.tif
