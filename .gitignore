@@ -1,4 +1,7 @@
 #
+*.tif
+*.csv
+*.tif.ovr
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
