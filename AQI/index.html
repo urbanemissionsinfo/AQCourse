@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculating AQI | Urban Emissions</title>
+<!-- WhatsApp / Open Graph Social Media Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Calculating AQI">
+    <meta property="og:description" content="Learn to calculate AQI using CPCB's formula">
+    <meta property="og:url" content="https://urbanemissionsinfo.github.io/AQCourse/AQI" />
+    
+    <!-- The Thumbnail Image -->
+    <meta property="og:image" content="https://urbanemissionsinfo.github.io/AQI_bulletins/scrollytale/ue.jpeg" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+<link rel="icon" href="https://urbanemissions.info/wp-content/uploads/2016/04/cropped-Big_Grid_512-164D12-32x32.png" type="image/jpeg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in"><div class="hero-txt">
+  <h1>Calculating the Air Quality Index (AQI)</h1>
+  <p class="lede">AQI is a <b>unitless number</b> that turns the science of pollution, health severity and ambient standards into one colour-coded alert. Follow the tabs left to right and calculate it yourself, the Indian (CPCB) way.</p>
+  </div>
+  <a class="logo" href="https://urbanemissions.info" target="_blank" rel="noopener"><img src="UEinfo-logo_transp.png" alt="Urban Emissions .info"></a>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist">
+  <button class="tab active" data-i="0"><span>1</span>Inputs</button>
+  <button class="tab" data-i="1"><span>2</span>Sub-indices</button>
+  <button class="tab" data-i="2"><span>3</span>AQI</button>
+  <button class="tab" data-i="3"><span>4</span>Limitations</button>
+  <button class="tab" data-i="4"><span>5</span>Go further</button>
+</nav>
+
+<main>
+<!-- TAB 1 -->
+<section class="panel active" id="p0">
+  <h2>Step 1 · Enter pollutant concentrations</h2>
+  <p>In India, up to eight pollutants are monitored at a station. Each gets its own <b>sub-index</b>, and the AQI is the worst of them. Enter the <i>averaging-period</i> value for each pollutant you have; leave the rest blank. Different pollutants need different averaging periods, because health effects of each build up over different exposure times.</p>
+  <div class="rules">
+    <b>CPCB rules for a valid AQI</b>
+    <ol>
+      <li>At least <b>3 pollutants</b> must be available, and <b>PM2.5 or PM10</b> must be one of them.</li>
+      <li>Each pollutant must be monitored for at least <b>16 hours</b> of the averaging window.</li>
+    </ol>
+  </div>
+  <div class="toolbar">
+    <button class="btn ghost" id="loadEx">Load example: Puducherry, 2 Mar 2026, 4 PM</button>
+    <button class="btn ghost" id="clearAll">Clear</button>
+  </div>
+  <div class="tablewrap"><table class="inputs">
+    <thead><tr><th>Pollutant</th><th>Averaging period</th><th>Concentration</th><th>Unit</th></tr></thead>
+    <tbody id="inBody"></tbody>
+  </table></div>
+  <label class="chk"><input type="checkbox" id="enough" checked> Every value above is based on at least 16 hours of data <span class="tip" tabindex="0" data-tip="CPCB needs each pollutant to be measured for at least 16 hours of its averaging window. If a pollutant has fewer, leave it out, or untick this box to see why the AQI would not be valid.">?</span></label>
+  <div class="note" id="inMsg"></div>
+  <details class="more"><summary>Why do some gases come in ppb? Unit conversion (20 °C, 1013 hPa)</summary>
+    <p>Many instruments report gases as mixing ratios (ppb or ppm), but the CPCB breakpoints are in µg/m³ (mg/m³ for CO). Pick the unit your instrument reports and we convert using:</p>
+    <p class="mono">SO₂: 1 ppb = 2.6647 µg/m³ · NO₂: 1 ppb = 1.9123 µg/m³ · O₃: 1 ppb = 1.9954 µg/m³ · CO: 1 ppm = 1.1640 mg/m³</p>
+    <p>Real-time data, such as OpenAQ, often has 15-minute readings. For O₃ and CO, take the <b>maximum of the rolling 8-hour averages</b> across the day, not a single 8-hour block.</p>
+  </details>
+  <div class="nav"><span></span><button class="btn" data-go="1">Calculate sub-indices →</button></div>
+</section>
+
+<!-- TAB 2 -->
+<section class="panel" id="p1">
+  <h2>Step 2 · Calculate the sub-index of each pollutant</h2>
+  <p>CPCB maps concentration <i>breakpoints</i> to AQI categories. For a value between two breakpoints we use <b>linear interpolation</b>:</p>
+  <div class="formula">I<sub>p</sub> = <span class="frac"><i>I<sub>Hi</sub> − I<sub>Lo</sub></i><i>BP<sub>Hi</sub> − BP<sub>Lo</sub></i></span> × (C<sub>p</sub> − BP<sub>Lo</sub>) + I<sub>Lo</sub></div>
+  <ul class="legend">
+    <li><b>I<sub>p</sub></b> sub-index of pollutant p</li><li><b>C<sub>p</sub></b> its concentration</li>
+    <li><b>BP<sub>Hi</sub>, BP<sub>Lo</sub></b> breakpoints just above and below C<sub>p</sub></li><li><b>I<sub>Hi</sub>, I<sub>Lo</sub></b> AQI values at those breakpoints</li>
+  </ul>
+  <p class="small">Check: PM2.5 of 30 µg/m³ gives 50; 35 µg/m³ gives (50/30)×5+50 ≈ 58. Above the highest breakpoint, the sub-index is capped at 500.</p>
+  <div id="subOut"></div>
+  <h3>CPCB breakpoint table</h3>
+  <p class="small">Hover over a row to highlight; your segment is marked when you have entered a value.</p>
+  <div class="tablewrap"><table class="bp" id="bpTable"></table></div>
+  <div class="nav"><button class="btn ghost" data-go="0">← Edit inputs</button><button class="btn" data-go="2">Find the AQI →</button></div>
+</section>
+
+<!-- TAB 3 -->
+<section class="panel" id="p2">
+  <h2>Step 3 · The AQI is the worst sub-index</h2>
+  <p>CPCB takes the <b>maximum</b> of all sub-indices. The pollutant behind it is the <b>prominent pollutant</b>, the one most responsible for the air quality category.</p>
+  <div id="aqiOut"></div>
+  <div class="cats" id="cats"></div>
+  <p class="small">Source of categories and health impacts: CPCB National AQI. CPCB computes station AQI at 4 PM every day and publishes city averages in its AQI Bulletins; real-time portals repeat the calculation every hour.</p>
+  <div class="nav"><button class="btn ghost" data-go="1">← Sub-indices</button><button class="btn" data-go="3">Limitations →</button></div>
+</section>
+
+<!-- TAB 4 -->
+<section class="panel" id="p3">
+  <h2>Step 4 · What AQI does not tell you</h2>
+  <p>AQI is excellent for communication, but it is a simplification. Keep these in mind when you read or compare AQI numbers.</p>
+  <div class="grid">
+    <article><h4>It is a “worst-one-wins” number</h4><p>Only the highest sub-index shows. Two stations with AQI 150 can have very different pollutant mixes, and the other pollutants are hidden.</p></article>
+    <article><h4>Averaging hides peaks</h4><p>A 24-hour average smooths out short, intense episodes, such as a few hours of Diwali or crop-burning smoke, even though short peaks matter for health.</p></article>
+    <article><h4>Not comparable across countries or portals</h4><p>Breakpoints differ by country, so the same concentration gives a different AQI. IQAir’s AQI+ and AQICN’s NowCast use different methods too.</p></article>
+    <article><h4>Category thresholds are cliffs</h4><p>AQI 100 is “Satisfactory” and 101 is “Moderately polluted”, but the health difference between them is tiny. Health risk rises continuously with exposure.</p></article>
+    <article><h4>Standards are not health thresholds</h4><p>The CPCB “Good” limit for 24-h PM2.5 (30 µg/m³) is above the WHO 2021 guideline (15 µg/m³). “Good” AQI does not mean zero risk.</p></article>
+    <article><h4>Data quality and coverage</h4><p>Gaps, sensor drift and few stations affect results. A city with one monitor reports that monitor as its city average, so your street may differ.</p></article>
+    <article><h4>Not personal exposure</h4><p>AQI reflects outdoor ambient air at a monitor, not indoor air, commuting, cooking smoke or how long you spend outdoors.</p></article>
+    <article><h4>Pollutants left out</h4><p>Only eight pollutants are covered. Others, such as VOCs, are not part of the index.</p></article>
+  </div>
+  <div class="nav"><button class="btn ghost" data-go="2">← AQI</button><button class="btn" data-go="4">Go further →</button></div>
+</section>
+
+<!-- TAB 5 -->
+<section class="panel" id="p4">
+  <h2>Step 5 · Do it with real data</h2>
+  <p>You calculated AQI from numbers you typed. The next step is doing it with real monitoring data: 15-minute readings, unit conversions, data-sufficiency checks and rolling 8-hour averages, all in Python.</p>
+  <a class="cta" href="https://urbanemissionsinfo.github.io/AQCourse/notebooks/Calculating_AQI.html" target="_blank" rel="noopener">Open the hands-on tutorial: Calculating AQI with real data →</a>
+  <h3>Further reading from Urban Emissions</h3>
+  <ul class="links">
+    <li><a target="_blank" rel="noopener" href="https://urbanemissions.info/wp-content/uploads/docs/SIM-46-2021.pdf">10 Frequently Asked Questions on AQI</a></li>
+    <li><a target="_blank" rel="noopener" href="https://urbanemissions.info/wp-content/uploads/docs/Primer-Know-Your-Pollutants.pdf">Know Your Pollutants (primer)</a></li>
+    <li><a target="_blank" rel="noopener" href="https://urbanemissionsinfo.github.io/AQI_bulletins/">AQI Bulletins visualisation, 2015–2025</a></li>
+    <li><a target="_blank" rel="noopener" href="https://cpcb.nic.in/displaypdf.php?id=bmF0aW9uYWwtYWlyLXF1YWxpdHktaW5kZXgvSG93X0FRSV9DYWxjdWxhdGVkLnBkZg==">CPCB: How AQI is calculated</a></li>
+    <li><a target="_blank" rel="noopener" href="https://airquality.cpcb.gov.in/AQI_India/">CPCB National AQI (real-time)</a></li>
+  </ul>
+  <div class="nav"><button class="btn ghost" data-go="3">← Limitations</button><button class="btn ghost" data-go="0">Start again</button></div>
+</section>
+</main>
+<footer>Urban Emissions Info · <a href="https://urbanemissions.info" target="_blank" rel="noopener">urbanemissions.info</a></footer>
+<div id="tipbox" role="tooltip"></div>
+<script src="script.js"></script>
+</body>
+</html>

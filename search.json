@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Air Quality Course",
     "section": "",
-    "text": "Introduction\nCourse on Air Quality Analysis and Management\n\nCalculating Air Quality Index (AQI)\nPlotting AQI of a City\nCompliance with Air Quality Standards\nFilling gaps with Satellite images\nFilling gaps with Model Results\nSource Apportionment\nEmission Inventories\nHow many monitors are needed in an airshed? | CPCB Guidelines\nHealth Impacts | Life Expectancy\nAccessing Raw monitoring data using OpenAQ API\nReading the Air: A tutorial on air quality statistics of a city",
+    "text": "Introduction\nCourse on Air Quality Analysis and Management\n\nCalculating Air Quality Index (AQI) | Python tutorial\nPlotting AQI of a City\nCompliance with Air Quality Standards\nFilling gaps with Satellite images\nFilling gaps with Model Results\nSource Apportionment\nEmission Inventories\nHow many monitors are needed in an airshed? | CPCB Guidelines\nHealth Impacts | Life Expectancy\nAccessing Raw monitoring data using OpenAQ API\nReading the Air: A tutorial on air quality statistics of a city",
     "crumbs": [
       "Introduction"
     ]
