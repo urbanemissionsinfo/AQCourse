@@ -3,29 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculating AQI | Urban Emissions</title>
-<!-- WhatsApp / Open Graph Social Media Meta Tags -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Calculating AQI">
-    <meta property="og:description" content="Learn to calculate AQI using CPCB's formula">
-    <meta property="og:url" content="https://urbanemissionsinfo.github.io/AQCourse/AQI" />
-    
-    <!-- The Thumbnail Image -->
-    <meta property="og:image" content="https://urbanemissionsinfo.github.io/AQI_bulletins/scrollytale/ue.jpeg" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-<link rel="icon" href="https://urbanemissions.info/wp-content/uploads/2016/04/cropped-Big_Grid_512-164D12-32x32.png" type="image/jpeg">
-
+<title>Calculating the Air Quality Index (AQI) | Urban Emissions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="hero">
   <div class="hero-in"><div class="hero-txt">
-  <h1>Calculating the Air Quality Index (AQI)</h1>
-  <p class="lede">AQI is a <b>unitless number</b> that turns the science of pollution, health severity and ambient standards into one colour-coded alert. Follow the tabs left to right and calculate it yourself, the Indian (CPCB) way.</p>
+  <h1>Calculating the Air Quality Index</h1>
+  <p class="lede">AQI is a <b>unitless number</b> that turns the science of pollution, health severity and ambient standards into one colour-coded alert. Follow the tabs left to right: calculate AQI at one station the Indian (CPCB) way, then scale up to a city.</p>
   </div>
   <a class="logo" href="https://urbanemissions.info" target="_blank" rel="noopener"><img src="UEinfo-logo_transp.png" alt="Urban Emissions .info"></a>
   </div>
@@ -35,15 +22,19 @@
   <button class="tab active" data-i="0"><span>1</span>Inputs</button>
   <button class="tab" data-i="1"><span>2</span>Sub-indices</button>
   <button class="tab" data-i="2"><span>3</span>AQI</button>
-  <button class="tab" data-i="3"><span>4</span>Limitations</button>
-  <button class="tab" data-i="4"><span>5</span>Go further</button>
+  <button class="tab" data-i="3"><span>4</span>Coverage</button>
+  <button class="tab" data-i="4"><span>5</span>Over time</button>
+  <button class="tab" data-i="5"><span>6</span>Limitations</button>
+  <button class="tab" data-i="6"><span>7</span>Go further</button>
 </nav>
 
 <main>
 <!-- TAB 1 -->
 <section class="panel active" id="p0">
   <h2>Step 1 · Enter pollutant concentrations</h2>
-  <p>In India, up to eight pollutants are monitored at a station. Each gets its own <b>sub-index</b>, and the AQI is the worst of them. Enter the <i>averaging-period</i> value for each pollutant you have; leave the rest blank. Different pollutants need different averaging periods, because health effects of each build up over different exposure times.</p>
+  <p>In India, eight pollutants (PM10, PM2.5, NO2, O3, CO, SO2, NH3 and Pb) are monitored at a station. Each gets its own <b>sub-index</b>, and the AQI is the worst of them.
+    <br>
+    Enter the concentration of each pollutant you have; leave the rest blank. Different pollutants need different averaging periods, because health effects of each build up over different exposure times.</p>
   <div class="rules">
     <b>CPCB rules for a valid AQI</b>
     <ol>
@@ -88,17 +79,72 @@
 
 <!-- TAB 3 -->
 <section class="panel" id="p2">
-  <h2>Step 3 · The AQI is the worst sub-index</h2>
+  <h2>Step 3 · The AQI is the worst sub-index, and from a station to a city</h2>
   <p>CPCB takes the <b>maximum</b> of all sub-indices. The pollutant behind it is the <b>prominent pollutant</b>, the one most responsible for the air quality category.</p>
   <div id="aqiOut"></div>
   <div class="cats" id="cats"></div>
-  <p class="small">Source of categories and health impacts: CPCB National AQI. CPCB computes station AQI at 4 PM every day and publishes city averages in its AQI Bulletins; real-time portals repeat the calculation every hour.</p>
-  <div class="nav"><button class="btn ghost" data-go="1">← Sub-indices</button><button class="btn" data-go="3">Limitations →</button></div>
+  <p class="small">Source of categories and health impacts: CPCB National AQI.</p>
+  <h3>From one station to a city average</h3>
+  <p>Everything so far gives the AQI at <b>one station</b>. CPCB calculates this at every monitoring station and publishes it on the <a href="https://airquality.cpcb.gov.in/AQI_India/" target="_blank" rel="noopener">NAQI portal</a> every hour. A city's AQI, the number you see in newspapers, is the <b>average of the AQIs of all functioning stations</b> in the city at a given hour. In its daily <a href="https://cpcb.nic.in/AQI_Bulletin.php" target="_blank" rel="noopener">AQI Bulletin</a>, CPCB reports this city average at <b>4 PM</b>.</p>
+  <div class="formula">City AQI = <span class="frac"><i>Sum of station AQIs</i><i>Number of stations with data</i></span></div>
+  <p class="small">A station that is not reporting at that hour is left out of the average.</p>
+  <a class="cta alt" href="https://cpcb.nic.in/AQI_Bulletin.php" target="_blank" rel="noopener">See CPCB's daily AQI Bulletins →</a>
+  <div class="nav"><button class="btn ghost" data-go="1">← Sub-indices</button><button class="btn" data-go="3">How well covered is a city? →</button></div>
 </section>
 
-<!-- TAB 4 -->
+<!-- TAB 5 coverage -->
 <section class="panel" id="p3">
-  <h2>Step 4 · What AQI does not tell you</h2>
+  <h2>Step 4 · How much of the city does the network see?</h2>
+  <p>A city average treats every station equally, but each station represents only a limited area. As a rule of thumb, a monitor represents a circle of about <b>2 km radius</b>, or roughly 10 sq. km. The ideal is about one station for every 4 km × 4 km grid cell, so a 20 km × 20 km area would need 25 stations.</p>
+  <figure><img src="img/station_area.png" alt="Sketch of a 20 km by 20 km area divided into 4 km grid cells, one station per cell"><figcaption>Thumb rule: one station per 4 km grid cell (not to scale).</figcaption></figure>
+  <h3>Try it: how much area do the stations cover?</h3>
+  <div class="cov">
+    <div class="covctl">
+      <label>City area: <b id="covAv"></b> km² <span class="tip" tabindex="0" data-tip="Drawn as a square for simplicity. Delhi is roughly 1,480 km².">?</span><input type="range" id="covA" min="100" max="3000" step="10" value="1480"></label>
+      <label>Number of stations: <b id="covNv"></b><input type="range" id="covN" min="1" max="80" step="1" value="56"></label>
+      <button class="btn ghost sm" id="covDelhi">Delhi-like: 56 stations, 1,480 km²</button>
+      <div class="note" id="covOut"></div>
+      <p class="small">Here the stations are spread evenly, which is close to the best case. Real stations cluster in a few areas, so true coverage is lower.</p>
+    </div>
+    <svg id="covSvg" viewBox="0 0 360 360" role="img" aria-label="City square with 2 km circles around each station"></svg>
+  </div>
+  <p>This is why a city average from a small network can mislead. Delhi has the densest network in India, and <a href="https://www.indiaspend.com/pollution/two-thirds-of-delhi-does-not-have-reliable-air-quality-data-972167" target="_blank" rel="noopener">large parts of it are still under-represented</a>. Smaller cities have even fewer stations. Read more: <a href="https://urbanemissions.info/wp-content/uploads/docs/SIM-48-2024.pdf" target="_blank" rel="noopener">Data from small monitoring networks is unreliable</a>.</p>
+  <div class="nav"><button class="btn ghost" data-go="2">← AQI & city average</button><button class="btn" data-go="4">Over time →</button></div>
+</section>
+
+<!-- TAB 6 over time -->
+<section class="panel" id="p4">
+  <h2>Step 5 · City averages over time</h2>
+  <p>CPCB publishes each city's average AQI every day in its <a href="https://cpcb.nic.in/AQI_Bulletin.php" target="_blank" rel="noopener">AQI Bulletins</a>.
+    Urban Emissions has cleaned this data for <a href="https://github.com/urbanemissionsinfo/AQI_bulletins/tree/main/data/Processed" target="_blank" rel="noopener">2015–2026</a>. With one number per city per day, you can see how a city's air has changed through the years, and which pollutant drove each day's AQI.</p>
+  <div class="play">
+    <div>
+      <h3>Play with the data: daily AQI across Indian cities</h3>
+      <p>Our <b>AQI Bulletins explorer</b> puts CPCB's city-wise daily AQI in one interactive chart. You can:</p>
+      <ul>
+        <li><b>Pick a city</b> and see its daily AQI, coloured by the CPCB categories you met in Step 3.</li>
+        <li><b>Filter by prominent pollutant</b>, for example only the days when PM2.5 was the pollutant behind the AQI (the max rule from Step 3).</li>
+        <li><b>Go deeper with SQL:</b> the SQL playground lets you run your own queries on the same data.</li>
+      </ul>
+      <p class="small">Try this: compare Delhi's winter with its monsoon, then see how the prominent pollutant changes.</p>
+    </div>
+    <div class="playbtns">
+      <a class="cta" href="https://urbanemissionsinfo.github.io/AQI_bulletins/" target="_blank" rel="noopener">Open the AQI Bulletins explorer →</a>
+      <a class="cta alt" href="https://urbanemissionsinfo.github.io/AQI_bulletins/playground/" target="_blank" rel="noopener">Open the SQL playground →</a>
+      <p class="small">Data source: CPCB AQI Bulletins.</p>
+    </div>
+  </div>
+  <p>You can also turn the same daily series into your own visuals. Two examples from the <a href="https://urbanemissionsinfo.github.io/AirQualityVisuals/" target="_blank" rel="noopener">Air Quality Visuals</a> tutorials:</p>
+  <div class="grid vis">
+    <article><h4>Pollution stripes</h4><img src="img/stripes_delhi.png" alt="Pollution stripes for Delhi"><p>One stripe per period, coloured by AQI category, inspired by climate stripes. Delhi shown.</p><p><a href="https://urbanemissionsinfo.github.io/AirQualityVisuals/notebooks/Pollution_Stripes.html" target="_blank" rel="noopener">Pollution Stripes tutorial →</a></p></article>
+    <article><h4>Calendar heatmaps</h4><img class="tall" src="img/calendar_heatmap.png" alt="Calendar heatmap of daily AQI"><p>Every day of the year as a coloured cell, which shows seasons and episodes at a glance.</p><p><a href="https://urbanemissionsinfo.github.io/AirQualityVisuals/notebooks/Calendar_Heatmap.html" target="_blank" rel="noopener">Calendar Heatmap tutorial →</a></p></article>
+  </div>
+  <div class="nav"><button class="btn ghost" data-go="3">← Coverage</button><button class="btn" data-go="5">Limitations →</button></div>
+</section>
+
+<!-- TAB 7 -->
+<section class="panel" id="p5">
+  <h2>Step 6 · What AQI does not tell you</h2>
   <p>AQI is excellent for communication, but it is a simplification. Keep these in mind when you read or compare AQI numbers.</p>
   <div class="grid">
     <article><h4>It is a “worst-one-wins” number</h4><p>Only the highest sub-index shows. Two stations with AQI 150 can have very different pollutant mixes, and the other pollutants are hidden.</p></article>
@@ -106,27 +152,39 @@
     <article><h4>Not comparable across countries or portals</h4><p>Breakpoints differ by country, so the same concentration gives a different AQI. IQAir’s AQI+ and AQICN’s NowCast use different methods too.</p></article>
     <article><h4>Category thresholds are cliffs</h4><p>AQI 100 is “Satisfactory” and 101 is “Moderately polluted”, but the health difference between them is tiny. Health risk rises continuously with exposure.</p></article>
     <article><h4>Standards are not health thresholds</h4><p>The CPCB “Good” limit for 24-h PM2.5 (30 µg/m³) is above the WHO 2021 guideline (15 µg/m³). “Good” AQI does not mean zero risk.</p></article>
-    <article><h4>Data quality and coverage</h4><p>Gaps, sensor drift and few stations affect results. A city with one monitor reports that monitor as its city average, so your street may differ.</p></article>
+    <article><h4>A city average is not your neighbourhood</h4><p>The city AQI is a simple mean of station AQIs. A monitor sees only about a 2 km radius, so large parts of a city can go unmonitored, and a city with one monitor reports that monitor as its city average.</p></article>
+    <article><h4>Data quality</h4><p>Gaps, sensor drift and stations going offline affect results. The average is taken over whichever stations happen to be reporting at that hour.</p></article>
     <article><h4>Not personal exposure</h4><p>AQI reflects outdoor ambient air at a monitor, not indoor air, commuting, cooking smoke or how long you spend outdoors.</p></article>
     <article><h4>Pollutants left out</h4><p>Only eight pollutants are covered. Others, such as VOCs, are not part of the index.</p></article>
   </div>
-  <div class="nav"><button class="btn ghost" data-go="2">← AQI</button><button class="btn" data-go="4">Go further →</button></div>
+  <div class="nav"><button class="btn ghost" data-go="4">← Over time</button><button class="btn" data-go="6">Go further →</button></div>
 </section>
 
 <!-- TAB 5 -->
-<section class="panel" id="p4">
-  <h2>Step 5 · Do it with real data</h2>
+<section class="panel" id="p6">
+  <h2>Step 7 · Do it with real data</h2>
   <p>You calculated AQI from numbers you typed. The next step is doing it with real monitoring data: 15-minute readings, unit conversions, data-sufficiency checks and rolling 8-hour averages, all in Python.</p>
-  <a class="cta" href="https://urbanemissionsinfo.github.io/AQCourse/notebooks/Calculating_AQI.html" target="_blank" rel="noopener">Open the hands-on tutorial: Calculating AQI with real data →</a>
-  <h3>Further reading from Urban Emissions</h3>
+  <a class="cta" href="https://urbanemissionsinfo.github.io/AQCourse/notebooks/Calculating_AQI.html" target="_blank" rel="noopener">Python tutorial: Calculating AQI with real data →</a>
+  <a class="cta" href="https://urbanemissionsinfo.github.io/AQCourse/notebooks/Plotting_AQI_of_a_City.html" target="_blank" rel="noopener">Python tutorial: Plotting AQI of a City →</a>
+
+  <h3>What you have learnt</h3>
+  <ol class="recap"><li>How to calculate AQI at a station from raw pollutant concentrations.</li>
+    <li>How a city average AQI is calculated from station AQIs.</li>
+    <li>That a monitor represents only about 10 sq. km, so a city's network can under-represent the city.</li>
+    <li>How daily city averages can be plotted and analysed.</li></ol>
+  <h3>Further readings about AQI:</h3>
   <ul class="links">
-    <li><a target="_blank" rel="noopener" href="https://urbanemissions.info/wp-content/uploads/docs/SIM-46-2021.pdf">10 Frequently Asked Questions on AQI</a></li>
-    <li><a target="_blank" rel="noopener" href="https://urbanemissions.info/wp-content/uploads/docs/Primer-Know-Your-Pollutants.pdf">Know Your Pollutants (primer)</a></li>
-    <li><a target="_blank" rel="noopener" href="https://urbanemissionsinfo.github.io/AQI_bulletins/">AQI Bulletins visualisation, 2015–2025</a></li>
-    <li><a target="_blank" rel="noopener" href="https://cpcb.nic.in/displaypdf.php?id=bmF0aW9uYWwtYWlyLXF1YWxpdHktaW5kZXgvSG93X0FRSV9DYWxjdWxhdGVkLnBkZg==">CPCB: How AQI is calculated</a></li>
+    <li><a target="_blank" rel="noopener" href="https://urbanemissions.info/wp-content/uploads/docs/SIM-46-2021.pdf">10 Frequently Asked Questions on AQI by UrbanEmissions.Info</a></li>
+    <li><a target="_blank" rel="noopener" href="https://urbanemissions.info/wp-content/uploads/docs/Primer-Know-Your-Pollutants.pdf">Know Your Pollutants - A Primer by UrbanEmissions.Info</a></li>
+    <li><a target="_blank" rel="noopener" href="https://urbanemissions.info/wp-content/uploads/docs/Primer-Air-Monitoring-101.pdf">Primer on air quality monitoring by UrbanEmissions.Info</a></li>
+    <li><a target="_blank" rel="noopener" href="https://urbanemissions.info/wp-content/uploads/docs/SIM-47-2024.pdf">AQI analysis for Indian cities by UrbanEmissions.Info</a></li>
+    <li><a target="_blank" rel="noopener" href="https://urbanemissionsinfo.github.io/AQI_bulletins/">AQI Bulletins explorer: daily AQI of Indian cities by UrbanEmissions.Info</a></li>
+    <li><a target="_blank" rel="noopener" href="https://github.com/urbanemissionsinfo/AQI_bulletins/tree/main/data/Processed">Cleaned AQI Bulletin data, 2015–2026 by UrbanEmissions.Info</a></li>
+    <li><a target="_blank" rel="noopener" href="https://cpcb.nic.in/displaypdf.php?id=bmF0aW9uYWwtYWlyLXF1YWxpdHktaW5kZXgvSG93X0FRSV9DYWxjdWxhdGVkLnBkZg==">How AQI is calculated by CPCB</a></li>
     <li><a target="_blank" rel="noopener" href="https://airquality.cpcb.gov.in/AQI_India/">CPCB National AQI (real-time)</a></li>
+    <li><a target="_blank" rel="noopener" href="https://cpcb.nic.in/AQI_Bulletin.php">CPCB AQI Bulletins</a></li>
   </ul>
-  <div class="nav"><button class="btn ghost" data-go="3">← Limitations</button><button class="btn ghost" data-go="0">Start again</button></div>
+  <div class="nav"><button class="btn ghost" data-go="5">← Limitations</button><button class="btn ghost" data-go="0">Start again</button></div>
 </section>
 </main>
 <footer>Urban Emissions Info · <a href="https://urbanemissions.info" target="_blank" rel="noopener">urbanemissions.info</a></footer>
