@@ -122,7 +122,7 @@ function playAQI(target){
 function go(i){
  document.querySelectorAll(".tab").forEach((t,j)=>t.classList.toggle("active",j===i));
  document.querySelectorAll(".panel").forEach((t,j)=>t.classList.toggle("active",j===i));
- if(i===1)renderSub();if(i===2)renderAQI();
+ if(i===1)renderSub();if(i===2)renderAQI();if(i===3)drawCov();
  window.scrollTo({top:document.getElementById("tabs").offsetTop-10,behavior:"smooth"});
 }
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(+t.dataset.i));
@@ -148,3 +148,18 @@ $("#loadEx").onclick=()=>{$("#enough").checked=true; // Puducherry (Jawahar Naga
  document.addEventListener("click",e=>{const t=e.target.closest(".tip");t?(cur===t?hide():show(t)):hide()});
  addEventListener("scroll",hide,true);
 })();
+
+// ---- Coverage ----
+const hal=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
+function drawCov(){
+ const A=+$("#covA").value,N=+$("#covN").value,side=Math.sqrt(A),R=2,s=328/Math.sqrt(3000),W=side*s,o=(360-W)/2;
+ $("#covAv").textContent=A.toLocaleString("en-IN");$("#covNv").textContent=N;
+ const pts=[...Array(N)].map((_,i)=>[hal(i+1,2)*side,hal(i+1,3)*side]);
+ let hit=0;const g=60;
+ for(let x=0;x<g;x++)for(let y=0;y<g;y++){const px=(x+.5)/g*side,py=(y+.5)/g*side;if(pts.some(p=>(p[0]-px)**2+(p[1]-py)**2<=R*R))hit++}
+ const cov=hit/(g*g)*100;
+ $("#covSvg").innerHTML=`<defs><clipPath id="cvc"><rect x="${o}" y="${o}" width="${W}" height="${W}"/></clipPath></defs><rect x="${o}" y="${o}" width="${W}" height="${W}" fill="#fff" stroke="#164D12" stroke-width="1.5"/><g clip-path="url(#cvc)">${pts.map(p=>`<circle cx="${o+p[0]*s}" cy="${o+p[1]*s}" r="${R*s}" fill="#164D12" fill-opacity=".3" stroke="#164D12" stroke-width="1"/>`).join("")}</g><line x1="10" x2="${10+10*s}" y1="355" y2="355" stroke="#5d6b59" stroke-width="2"/><text x="${16+10*s}" y="358.5" font-size="11" fill="#5d6b59">10 km</text><text x="${o+W/2}" y="${Math.max(o-4,10)}" font-size="11" text-anchor="middle" fill="#5d6b59">${side.toFixed(0)} km × ${side.toFixed(0)} km</text>`;
+ $("#covOut").className="note "+(cov>=75?"ok":"warn");
+ $("#covOut").innerHTML=`<b>${cov.toFixed(0)}%</b> of the city lies within 2 km of a station (about ${Math.round(cov/100*A).toLocaleString("en-IN")} km²). <b>${(100-cov).toFixed(0)}%</b> is further away, yet still counts in the "city average".`}
+$("#covA").oninput=$("#covN").oninput=drawCov;
+$("#covDelhi").onclick=()=>{$("#covA").value=1480;$("#covN").value=56;drawCov()};
