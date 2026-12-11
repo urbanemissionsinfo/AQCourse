@@ -17,7 +17,9 @@ Understand how the Air Quality Index is calculated, how pollutant concentrations
 
 Assess air quality against prescribed standards and understand how compliance is evaluated using monitoring data.
 
-[Explore the tutorial](./notebooks/Air_Quality_Standards.html)
+**Learning materials:**
+- [Concepts and methodology](./Compliance/index.html)
+- [Explore the tutorial](./notebooks/Air_Quality_Standards.html)
 
 ### 3. Filling Data Gaps with Satellite Observations
 
