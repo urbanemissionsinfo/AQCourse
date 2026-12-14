@@ -109,8 +109,11 @@
  <p>The most straightforward check: <b>add up the 365 daily values, divide by the number of days, and compare with the annual limit</b>. Only PM2.5, PM10, NO₂ and SO₂ have annual limits.</p>
  <div class="scn" id="scn3"></div>
  <div class="card">
-  <div class="chips"><span class="lab">Pollutant:</span><span id="polchips3"></span><button class="btn" id="avgbtn">⚡ Average it!</button></div>
+  <div class="chips"><span class="lab">Pollutant:</span><span id="polchips3"></span></div>
+  <p class="muted">Watch the year unfold: each green bar is one day of data. As days are added, the dark line shows the <b>running average</b> so far. After 365 days it settles on the annual average, and the bars level out to that value.</p>
   <svg id="annsvg" viewBox="0 0 720 250"></svg>
+  <div class="chips"><button class="btn" id="avgbtn">⏸ Pause</button><button class="btn ghost" id="avgrep">↺ Replay</button>
+   <input type="range" id="sweep" min="0" max="365" step="1" value="0" style="flex:1;min-width:160px;width:auto" aria-label="Scrub through the year"></div>
   <div id="avail" class="callout"></div>
  </div>
  <div class="grid4" id="gauges"></div>

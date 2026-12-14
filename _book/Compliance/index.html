@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does Your City Pass the Air Test? | Urban Emissions Info</title>
+<!-- WhatsApp / Open Graph Social Media Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Does your city pass the air test?">
+    <meta property="og:description" content="Beyond the AQI: how cities check their air against official standards, using Hyderabad's 2025 data as our playground">
+    <meta property="og:url" content="https://urbanemissionsinfo.github.io/PollutionEpisodes/" />
+    
+    <!-- The Thumbnail Image -->
+    <meta property="og:image" content="https://urbanemissionsinfo.github.io/AQI_bulletins/scrollytale/ue.jpeg" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    
+<link rel="icon" href="https://urbanemissions.info/wp-content/uploads/2016/04/cropped-Big_Grid_512-164D12-32x32.png" type="image/jpeg">
+
+<meta name="description" content="An interactive story on how cities check compliance with air quality standards (NAAQS and WHO) using pollutant concentrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap head">
+ <div>
+ <h1>Does your city pass the air test?</h1>
+ <p>Beyond the AQI: how cities check their air against official standards, using Hyderabad's 2025 data as our playground.</p></div>
+ <img src="UEinfo-logo_transp.png" alt="Urban Emissions Info" onerror="this.style.display='none'">
+</div></header>
+<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section class="panel" id="p0">
+ <h2>What does it mean for a city to “fail”?</h2>
+ <p class="lead">“Most Indian cities did not meet air quality standards.” We read headlines like this often. Let us find out how such a verdict is reached.</p>
+ <div class="card">
+  <h3>Behind the headline</h3>
+  <p>A <a href="https://www.thehindu.com/news/national/204-of-238-indian-cities-did-not-meet-air-quality-standards-crea/article70712544.ece" target="_blank" rel="noopener">news report</a> said that <b>204 of 238 Indian cities</b> did not meet air quality standards. But the air does not come with a pass mark. Someone must decide <b>what to measure</b>, <b>how to summarise it</b>, and <b>what counts as too much</b>.</p>
+  <svg viewBox="0 0 720 150" role="img" aria-label="Measure, summarise, compare with the limit, then verdict">
+   <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#164D12"/></marker></defs>
+   <g font-size="13" text-anchor="middle" fill="#164D12" font-weight="700">
+    <rect x="10" y="30" width="150" height="80" rx="12" fill="#E6F0E2" stroke="#164D12"/><text x="85" y="62">1. Measure</text><text x="85" y="82" font-weight="400" fill="#1f2a1f">pollutant levels</text><text x="85" y="98" font-weight="400" fill="#1f2a1f">(µg/m³)</text>
+    <rect x="195" y="30" width="150" height="80" rx="12" fill="#E6F0E2" stroke="#164D12"/><text x="270" y="62">2. Summarise</text><text x="270" y="82" font-weight="400" fill="#1f2a1f">daily? yearly?</text><text x="270" y="98" font-weight="400" fill="#1f2a1f">which days count?</text>
+    <rect x="380" y="30" width="150" height="80" rx="12" fill="#fdf3de" stroke="#D98A00"/><text x="455" y="62">3. The limit</text><text x="455" y="82" font-weight="400" fill="#1f2a1f">set by a standard</text><text x="455" y="98" font-weight="400" fill="#1f2a1f">NAAQS or WHO</text>
+    <rect x="565" y="30" width="140" height="80" rx="12" fill="#fff" stroke="#164D12" stroke-width="2"/><text x="635" y="76" font-size="16">Pass or Fail?</text>
+   </g>
+   <g stroke="#164D12" stroke-width="2" marker-end="url(#ah)"><line x1="162" y1="70" x2="192" y2="70"/><line x1="347" y1="70" x2="377" y2="70"/><line x1="532" y1="70" x2="562" y2="70"/></g>
+   <circle r="7" fill="#C0392B"><animateMotion dur="5s" repeatCount="indefinite" path="M20 70 L700 70"/></circle>
+  </svg>
+ </div>
+ <div class="grid2">
+  <div class="card" style="margin:0"><h3>What is an air quality standard?</h3><p>An <b>upper limit</b> for the concentration of each pollutant. If the air stays below the limit, the city complies. If not, it does not.</p><p class="muted">Two are assessed most often: India's <b>NAAQS</b> (set by CPCB) and the <b>WHO air quality guidelines</b>.</p></div>
+  <div class="card" style="margin:0"><h3>How is this different from the AQI?</h3><p>The <a href="https://urbanemissionsinfo.github.io/AQCourse/notebooks/Calculating_AQI.html" target="_blank" rel="noopener">AQI</a> turns today's air into a colour-coded message for the public. Standards are <b>not based on AQI</b>. They work on <b>raw pollutant concentrations</b> (µg/m³), judged over a day or a whole year.</p></div>
+ </div>
+ <div class="callout q"><b>Think about it:</b> “Meeting a standard” needs a <b>pollutant</b>, a <b>limit</b>, and a <b>time window</b> over which we average. Different rulebooks choose these differently, so the same city can pass one and fail another. Today we build the check ourselves.</div>
+ <div class="pager"><span></span><button class="btn" onclick="go(1)">Compare the two rulebooks →</button></div>
+</section>
+
+<!-- 2 -->
+<section class="panel" id="p1">
+ <h2>NAAQS vs WHO: same air, two judges</h2>
+ <p>Two judges look at the same air. The Indian judge (<b>NAAQS</b>, 2009) and the WHO judge (<b>guidelines</b>, 2021) have drawn their lines at different heights. Pick a pollutant, then fill the tube with pollution and see who objects.</p>
+ <div class="card">
+  <div class="chips"><span class="lab">Pollutant:</span><span id="polchips1"></span><span class="lab" style="margin-left:10px">Averaging time:</span>
+   <span id="limchips"><button class="chip on" data-k="annual">Annual</button> <button class="chip" data-k="daily">24-hour</button></span></div>
+  <div class="grid2" style="align-items:center">
+   <svg id="meter" viewBox="0 0 340 330" role="img" aria-label="Pollution tube with NAAQS and WHO limit markers"></svg>
+   <div>
+    <div class="chips"><span class="lab">Concentration</span><input type="range" id="conc" min="0" max="100" step="0.1"><b id="concV"></b></div>
+    <div class="chips"><button class="btn" id="rise">▶ Watch the pollution rise</button></div>
+    <div class="chips"><span class="lab">Or jump to:</span><button class="chip" data-c="who">WHO-safe</button><button class="chip" data-c="gap">In the gap</button><button class="chip" data-c="over">Over both</button></div>
+    <div id="judges"></div>
+   </div>
+  </div>
+  <div id="gapnote" class="callout"></div>
+ </div>
+ <div class="card"><h3>All the limits, side by side</h3><div style="overflow-x:auto"><table id="limtable"></table></div>
+  <p class="muted">Units: µg/m³ (millionths of a gram in a cubic metre of air). SO₂ has no WHO annual guideline. WHO also lists <i>interim targets</i>, stepping stones for places far from the guideline.</p></div>
+ <div class="callout warn"><b>Why only 4 pollutants?</b> <abbr class="tip" tabindex="0" data-tip="Particles smaller than 2.5 micrometres, about 30 times thinner than a human hair.">PM2.5</abbr>, PM10, NO₂ and SO₂ are the ones with <b>annual</b> limits. O₃ and CO are checked on the <b>daily maximum 8-hour average</b> instead (NAAQS: O₃ 100 µg/m³, CO 2 mg/m³).</div>
+ <div class="pager"><button class="btn ghost" onclick="go(0)">← Back</button><button class="btn" onclick="go(2)">Get a city's data →</button></div>
+</section>
+
+<!-- 3 -->
+<section class="panel" id="p2">
+ <h2>Hyderabad's air, day by day</h2>
+ <p>Standards need <b>data</b>. We use the real 2025 daily averages of 14 Hyderabad stations, from CPCB's <a href="https://airquality.cpcb.gov.in/ccr/#/caaqm-dashboard-all/caaqm-landing/caaqm-data-repository" target="_blank" rel="noopener">data repository</a>. These come from continuous monitors (CAAQMS), so we have a value almost every day.</p>
+ <div class="card"><h3>Step 1: from many stations to one city</h3>
+  <p>Each station reports its own daily average. The standards judge a <b>city</b>, so for every date we average across all stations (a <i>group by date, then mean</i>).</p>
+  <svg id="stn" viewBox="0 0 720 150" role="img" aria-label="Stations feeding into one city average"></svg>
+ </div>
+ <div class="card"><h3>Step 2: the city's year</h3>
+  <div class="chips"><span class="lab">Pollutant:</span><span id="polchips2"></span></div>
+  <div class="chips"><span class="lab">Pollution level</span><input type="range" id="scale" min="0.3" max="2.5" step="0.05" value="1"><b id="scaleV">×1.00</b><span class="muted">(1.00 = real 2025 data; drag to imagine a cleaner or dirtier city)</span></div>
+  <div class="chips"><label><input type="checkbox" id="showN" checked> NAAQS 24-h limit</label> <label><input type="checkbox" id="showW" checked> WHO 24-h limit</label></div>
+  <svg id="line" viewBox="0 0 720 270"></svg>
+  <p class="muted">Notice the seasons: pollution typically rises in winter and dips during the monsoon. Every test that follows works on this one line of 365 numbers.</p>
+ </div>
+ <div class="pager"><button class="btn ghost" onclick="go(1)">← Back</button><button class="btn" onclick="go(3)">Check the annual average →</button></div>
+</section>
+
+<!-- 4 -->
+<section class="panel" id="p3">
+ <h2>The annual average test</h2>
+ <p>The most straightforward check: <b>add up the 365 daily values, divide by the number of days, and compare with the annual limit</b>. Only PM2.5, PM10, NO₂ and SO₂ have annual limits.</p>
+ <div class="scn" id="scn3"></div>
+ <div class="card">
+  <div class="chips"><span class="lab">Pollutant:</span><span id="polchips3"></span><button class="btn" id="avgbtn">⚡ Average it!</button></div>
+  <svg id="annsvg" viewBox="0 0 720 250"></svg>
+  <div id="avail" class="callout"></div>
+ </div>
+ <div class="grid4" id="gauges"></div>
+ <div class="callout" id="annread"></div>
+ <div class="pager"><button class="btn ghost" onclick="go(2)">← Back</button><button class="btn" onclick="go(4)">Is it enough? →</button></div>
+</section>
+
+<!-- 5 -->
+<section class="panel" id="p4">
+ <h2>Why one average can mislead</h2>
+ <p class="lead">We breathe air <i>every day</i>, not an average of it.</p>
+ <p>A couple of months of very high pollution, followed by clean months, can still give a low annual average. Our health is affected anyway. That is why standards also have <b>daily limits</b>.</p>
+ <p>Below is a PM2.5 year whose annual average is fixed at <b>38 µg/m³</b>, just under the NAAQS annual limit of 40. Choose how the pollution is spread over the months.</p>
+ <div class="card">
+  <div class="chips" id="trapchips"><span class="lab">Presets:</span><button class="chip" data-t="steady">Steady all year</button><button class="chip on" data-t="two">Two terrible months</button><button class="chip" data-t="winter">Four heavy months</button></div>
+  <div class="chips"><span class="lab">Bad months</span><input type="range" id="tk" min="1" max="6" step="1" value="2"><b id="tkV">2</b>
+   <span class="lab" style="margin-left:14px">How bad (µg/m³)</span><input type="range" id="tH" min="38" max="160" step="2" value="90"><b id="tHV">90</b></div>
+  <svg id="trap" viewBox="0 0 720 240"></svg>
+  <div class="grid2">
+   <div class="card" id="trapA" style="margin:6px 0"></div><div class="card" id="trapD" style="margin:6px 0"></div>
+  </div>
+ </div>
+ <div class="callout warn">Same annual average, very different lungs. The annual test alone would let this city pass.</div>
+ <div class="pager"><button class="btn ghost" onclick="go(3)">← Back</button><button class="btn" onclick="go(5)">Check every day →</button></div>
+</section>
+
+<!-- 6 -->
+<section class="panel" id="p5">
+ <h2>The daily average test</h2>
+ <p>Daily limits apply to the 24-hour average. A city is not expected to be perfect every single day, but bad days must be rare:</p>
+ <div class="grid2">
+  <div class="card" style="margin:0"><h3>NAAQS rule</h3><p class="muted">Meet the 24-hour limit on <b>98% of days</b>, and <b>never miss on two consecutive days</b>.</p></div>
+  <div class="card" style="margin:0"><h3>WHO rule</h3><p class="muted">Meet the 24-hour guideline on <b>99% of days</b> (about 3 to 4 bad days a year allowed).</p></div>
+ </div>
+ <div class="scn" id="scn5" style="margin-top:12px"></div>
+ <div class="card">
+  <div class="chips" id="dailychips"><span class="lab">Pollutant:</span><span id="polchips5"></span><span class="lab" style="margin-left:10px">Rulebook:</span>
+   <button class="chip naaqs on" data-d="NAAQS">NAAQS</button><button class="chip who" data-d="WHO">WHO</button></div>
+  <h3>Step 1: count the bad days</h3>
+  <p class="muted">Each square is a day of 2025. <span style="color:var(--bad)">■</span> over the limit, <span style="color:#7a1810">■</span> two-in-a-row (NAAQS only), <span style="color:#a9d8a0">■</span> within the limit.</p>
+  <svg id="cal" viewBox="0 0 720 118"></svg>
+  <h3 style="margin-top:14px">Step 2: the percentile idea</h3>
+  <p>“Meet the limit on 98% of days” is the same as saying the <b>98th percentile</b> must be below the limit. Line the 365 days up from cleanest to dirtiest; the 98th percentile is the day that has 98% of days at or below it.</p>
+  <div class="chips"><span class="lab">Percentile</span><input type="range" id="pq" min="90" max="100" step="0.5" value="98"><b id="pqV">98th</b></div>
+  <svg id="stairs" viewBox="0 0 720 190"></svg>
+  <div id="dverdict" class="callout"></div>
+ </div>
+ <div class="card" id="breathe"></div>
+ <div class="pager"><button class="btn ghost" onclick="go(4)">← Back</button><button class="btn" onclick="go(6)">See the scorecard →</button></div>
+</section>
+
+<!-- 7 -->
+<section class="panel" id="p6">
+ <h2>Final scorecard: does the city comply?</h2>
+ <p>A city <b>complies</b> only if it passes every test: annual and daily, for each pollutant. Here is the verdict:</p>
+ <div class="scn" id="scn6"></div>
+ <div class="card"><table id="score"></table></div>
+ <div class="grid2"><div class="card" id="days"></div><div class="card" id="insight"></div></div>
+ <div class="card"><h3>What we learnt</h3>
+  <ul>
+   <li>Standards are <b>upper limits on raw concentrations</b>, not on the AQI.</li>
+   <li>Each limit comes with an <b>averaging time</b>: a year, or a 24-hour day.</li>
+   <li>The annual test uses a <b>mean</b>; the daily test uses a <b>percentile</b> (98th for NAAQS, 99th for WHO) plus a no-two-in-a-row rule for NAAQS.</li>
+   <li>The WHO guidelines are far stricter than NAAQS, so passing NAAQS does not mean the air is healthy.</li>
+  </ul></div>
+<div class="card" style="border:2px solid var(--g);background:var(--gl)">
+  <h3>🐍 Now try it yourself in Python</h3>
+  <p>You have just checked a city against air quality standards by clicking and dragging. In the hands-on tutorial you will do the same with real pollutant concentrations in Python: calculate annual averages, 98th and 99th percentiles, and consecutive-day exceedances, then compare them with NAAQS and WHO limits.</p>
+  <p><a class="btn" style="display:inline-block;text-decoration:none" href="https://urbanemissionsinfo.github.io/AQCourse/notebooks/Air_Quality_Standards.html" target="_blank" rel="noopener">Open the Python tutorial →</a></p>
+  <p class="muted">Want your own city's data? Download daily pollutant averages from the <a href="https://airquality.cpcb.gov.in/ccr/#/caaqm-dashboard-all/caaqm-landing/caaqm-data-repository" target="_blank" rel="noopener">CPCB data repository</a> and follow the same steps.</p>
+ </div>
+  <div class="card"><h3>Handle with care</h3>
+  <ul>
+   <li>This check uses <b>monitoring data only</b>. A sparse network can under-represent a city, as we saw with the AQI. India's <a href="https://urbanemissions.info/india-air-quality/india-ncap-cities/" target="_blank" rel="noopener">National Clean Air Programme (NCAP)</a> assessment also relies on monitors alone.</li>
+   <li>NAAQS needs at least <b>104 measurements</b> in a year before an annual average counts.</li>
+  </ul>
+</div>
+ <div class="pager"><button class="btn ghost" onclick="go(5)">← Back</button><button class="btn" onclick="go(0)">↺ Start over</button></div>
+</section>
+</main>
+<footer><div class="wrap">Urban Emissions Info · <a href="https://urbanemissions.info" target="_blank" rel="noopener">urbanemissions.info</a></div></footer>
+<script src="script.js"></script>
+</body></html>

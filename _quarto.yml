@@ -2,6 +2,7 @@ project:
   type: book
   resources:
     - AQI/**
+    - Compliance/**
 
 book:
   title: "Air Quality Course"
