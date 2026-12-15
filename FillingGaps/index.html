@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filling the gaps | UrbanEmissions.Info</title>
+<!-- WhatsApp / Open Graph Social Media Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Filling the gaps">
+    <meta property="og:description" content="Monitors measure the air only where they stand. How do we know what people breathe everywhere else?">
+    <meta property="og:url" content="https://urbanemissionsinfo.github.io/AQCourse/FillingGaps" />
+    
+    <!-- The Thumbnail Image -->
+    <meta property="og:image" content="https://urbanemissionsinfo.github.io/AQI_bulletins/scrollytale/ue.jpeg" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    
+<link rel="icon" href="https://urbanemissions.info/wp-content/uploads/2016/04/cropped-Big_Grid_512-164D12-32x32.png" type="image/jpeg">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><h1>Filling the gaps</h1>
+  <p>Monitors measure the air only where they stand. How do we know what people breathe everywhere else?</p></div>
+  <img src="UEinfo-logo_transp.png" alt="UrbanEmissions.Info">
+</header>
+<nav id="tabs" role="tablist"></nav>
+<p id="error" role="alert" hidden></p>
+<main>
+
+<section data-tab="The blank map">
+<h2>You have a few monitors. Where will you put them?</h2>
+<svg id="city" class="scene" viewBox="0 0 700 170" aria-label="A hazy city with one air monitor. Most streets have no reading."></svg>
+<p>This is Delhi, divided into squares about 1 km wide. You cannot see its air yet. <b>Click the map to install monitors.</b> Each one reveals the PM2.5 around it.</p>
+<div class="split">
+  <svg id="mapPlace" class="map clickable" aria-label="Delhi map. Click to add monitors."></svg>
+  <div class="panel">
+    <label>Distance one monitor speaks for: <output id="radiusOut"></output><input id="radius" type="range" min="1" max="5" step="0.5" value="2"></label>
+    <div class="buttons"><button id="cluster">Crowd the centre</button><button id="spread">Spread them out</button><button id="clear">Clear</button><button id="reveal">Reveal the whole city</button></div>
+    <dl><dt>Monitors</dt><dd id="nMon"></dd><dt>Delhi's area covered</dt><dd id="cover"></dd><dt>Average from your monitors</dt><dd id="monAvg"></dd><dt>Average of every square</dt><dd id="cityAvg"></dd></dl>
+    <p class="note">Delhi has India's densest network, yet it <a href="https://www.indiaspend.com/pollution/two-thirds-of-delhi-does-not-have-reliable-air-quality-data-972167">covers only about 35% of its area</a>. The values here are 2023 annual means from a model, used as stand-in monitor readings.</p>
+  </div>
+</div>
+</section>
+
+<section data-tab="A view from space">
+<h2>A satellite passes over and sees the whole city</h2>
+<p>TROPOMI is a sensor on the European Space Agency's <a href="https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-5p">Sentinel-5P</a> satellite. It looks at gases such as NO₂, ozone, CO, formaldehyde and SO₂. NO₂ is the most reliable of these, and because it lasts about a day, one picture a day tells us something useful.</p>
+<div class="split">
+  <svg id="mapSat" class="map" aria-label="NO2 over Delhi on 7 March 2026"></svg>
+  <div class="panel">
+    <h3>NO₂ on 7 March 2026</h3>
+    <p class="readout" id="satRead"></p>
+    <div class="legend"></div><div class="ends" id="satEnds"></div>
+    <p>Two things describe any satellite picture:</p>
+    <ul><li><b>Spatial resolution</b>, the size of one pixel. For TROPOMI it is about 3.5 × 5.5 km.</li><li><b>Temporal resolution</b>, how often you get a picture. Here, once every 24 hours.</li></ul>
+  </div>
+</div>
+<h3>Get this picture yourself</h3>
+<ol>
+<li>Log in to the <a href="https://browser.dataspace.copernicus.eu/">Copernicus Data Space browser</a>.</li>
+<li>Pick a day, then the “Atmosphere and Air Pollution” configuration and the NO₂ layer.</li>
+<li>Draw your area, or upload its boundary as KML or GeoJSON.</li>
+<li>Download the raw NO₂ layer as a TIFF. The map above reads that file directly.</li>
+</ol>
+<p class="handson">Try it yourself: <a href="https://urbanemissionsinfo.github.io/AQCourse/notebooks/Filling_Gaps_Satellite.html" target="_blank" rel="noopener">Filling gaps with satellite images (Jupyter tutorial)</a></p>
+</section>
+
+<section data-tab="What the satellite misses">
+<h2>It sees a column, once, in the early afternoon</h2>
+<p>A satellite adds up all the gas between itself and the ground. You breathe only the bottom few metres. It also visits at about 13:30 local time, so anything that happens later goes unseen.</p>
+<svg id="sky" viewBox="0 0 700 320" class="scene" aria-label="Satellite viewing a column of air"></svg>
+<div class="controls">
+  <label>Time of day: <output id="hourOut"></output><input id="hour" type="range" min="0.5" max="23.5" step="1" value="13.5"></label>
+  <label>Share of the gas near the ground: <output id="lowOut"></output><input id="low" type="range" min="10" max="90" step="10" value="50"></label>
+</div>
+<p class="readout" id="skyRead"></p>
+<p>Move the second slider. The dots near people change, but the column total the satellite measures stays the same. Then move the clock to the evening, when farmers may burn stubble. For this reason the <a href="https://www.business-standard.com/india-news/sc-asks-govt-to-procure-data-on-farm-fires-from-geo-stationary-satellites-124111801174_1.html">Supreme Court asked the government</a> to get data from geostationary satellites, which watch one region continuously.</p>
+</section>
+
+<section data-tab="Ask a model">
+<h2>Put every clue together and estimate each square</h2>
+<p>Scientists combine several sources to estimate the concentration in each grid square.</p>
+<svg viewBox="0 0 700 190" class="scene" id="recipe" aria-label="Satellite data, monitors, emissions inventories and atmospheric models feed a gridded estimate"></svg>
+<p>Here we use <a href="https://sites.wustl.edu/acag/surface-pm2-5/#V6.GL.02.04">SatPM2.5</a> from Washington University in St. Louis: mean surface PM2.5 for 2023. It comes as a NetCDF file, a common format for gridded science data. The Asia file has 7000 × 8000 squares, and we cropped it to Delhi.</p>
+<div class="split">
+  <svg id="mapModel" class="map" aria-label="Modelled PM2.5 over Delhi, 2023"></svg>
+  <div class="panel">
+    <h3>Delhi's PM2.5 in 2023</h3>
+    <div class="buttons"><button class="res on" data-n="1">1 km squares</button><button class="res" data-n="11">11 km squares</button></div>
+    <p class="readout" id="modRead"></p>
+    <div class="legend"></div><div class="ends" id="modEnds"></div>
+    <p>Switch to 11 km squares and watch the local highs and lows blur away. The model is published at both sizes.</p>
+  </div>
+</div>
+<p class="handson">Try it yourself: <a href="https://urbanemissionsinfo.github.io/AQCourse/notebooks/Filling_Gaps_Modeling.html" target="_blank" rel="noopener">Filling gaps with model results (Jupyter tutorial)</a></p>
+</section>
+
+<section data-tab="Test every square">
+<h2>Which squares meet the standard?</h2>
+<p>A model lets you ask questions no monitoring network can. Choose a limit and every square in Delhi is tested against it. See <a href="https://urbanemissionsinfo.github.io/AQCourse/notebooks/Air_Quality_Standards.html">Air Quality Standards</a> for what the limits mean.</p>
+<div class="split">
+  <svg id="mapTest" class="map" aria-label="Squares above and below the chosen limit"></svg>
+  <div class="panel">
+    <label>Annual limit: <output id="limitOut"></output><input id="limit" type="range" min="5" max="110" step="1" value="40"></label>
+    <div class="buttons"><button class="std" data-v="5">WHO guideline: 5</button><button class="std" data-v="40">India NAAQS: 40</button></div>
+    <p class="big" id="testRead"></p>
+    <p><span class="key ok"></span>Within the limit <span class="key bad"></span>Above it</p>
+    <p class="note">Across all of India, the lowest square in this model for 2023 was 9.17 µg/m³. No square met the WHO guideline.</p>
+  </div>
+</div>
+<p class="handson">Try it yourself: <a href="https://urbanemissionsinfo.github.io/AQCourse/notebooks/Filling_Gaps_Modeling.html" target="_blank" rel="noopener">Filling gaps with model results (Jupyter tutorial)</a></p>
+</section>
+
+<section data-tab="Which one, when?">
+<h2>No single source tells the whole story</h2>
+<div class="scroll"><table>
+<tr><th></th><th>Monitor</th><th>Satellite</th><th>Model</th></tr>
+<tr><th>Covers</th><td>Its surroundings</td><td>The whole region</td><td>Every grid square</td></tr>
+<tr><th>Measures or estimates</th><td>Air at breathing height</td><td>Gas in the whole column</td><td>Estimated surface concentration</td></tr>
+<tr><th>How often (in these examples)</th><td>Hourly or daily</td><td>Once a day</td><td>Monthly or annual means</td></tr>
+<tr><th>Watch out for</th><td>Gaps between stations</td><td>Overpass time, column vs ground</td><td>It is an estimate, only as good as its inputs</td></tr>
+</table></div>
+<p>The two maps in this story cannot be compared square by square: one is NO₂ in a column on a single day, the other PM2.5 at the surface over a year. Used together, with monitors to check them, they give a much better picture of a city's air.</p>
+<h3>Try it in Python</h3>
+<ul>
+<li><a href="https://urbanemissionsinfo.github.io/AQCourse/notebooks/Filling_Gaps_Satellite.html" target="_blank" rel="noopener">Filling gaps with satellite images</a></li>
+<li><a href="https://urbanemissionsinfo.github.io/AQCourse/notebooks/Filling_Gaps_Modeling.html" target="_blank" rel="noopener">Filling gaps with model results</a></li>
+<li><a href="https://urbanemissionsinfo.github.io/AirQualityVisuals/notebooks/Plotting_SatelliteImages.html">Plotting satellite images</a></li>
+<li><a href="https://code.earthengine.google.com/53995a177b50a718b9455f651cae0bdf">Download TROPOMI pollutants with Google Earth Engine</a></li>
+<li><a href="https://urbanemissionsinfo.github.io/AQCourse/">The AQ Course</a></li>
+</ul>
+</section>
+</main>
+<div class="pager"><button id="prev">Back</button><button id="next">Next</button></div>
+<script src="https://cdn.jsdelivr.net/npm/jsfive@0.3.10/dist/browser/hdf5.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
