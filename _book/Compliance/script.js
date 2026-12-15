@@ -99,10 +99,11 @@ $('scale').oninput=e=>{S.scale=+e.target.value;$('scaleV').textContent='×'+S.sc
 function r3(){scnBar('scn3');polChips('polchips3');const a=series(S.p),m=mask('full'),valid=a.filter((_,i)=>m[i]),avg=mean(valid),ok=valid.length>=104;
  const lN=STD.NAAQS.annual[S.p],lW=STD.WHO.annual[S.p],mx=Math.max(...a,lN,lW||0)*1.08,W=720,H=250,l=40,ih=205,X=i=>l+i*(675/N),Y=v=>10+ih-v/mx*ih;
  let h='';[0,.5,1].forEach(k=>h+=`<text x="${l-5}" y="${Y(mx*k/1.08)+4}" text-anchor="end" font-size="11" fill="#5d6b5d">${Math.round(mx*k/1.08)}</text>`);
- a.forEach((v,i)=>{const r=m[i]?avg/v:1;h+=`<rect class="${m[i]?'sq':''}" x="${X(i)}" y="${Y(v)}" width="1.5" height="${Y(0)-Y(v)}" fill="${m[i]?'#2E7D32':'#cfd4c4'}" style="--r:${r.toFixed(3)}"/>`});
+ a.forEach((v,i)=>{const r=m[i]?avg/v:1;h+=`<rect opacity=".16" class="${m[i]?'sq':''}" x="${X(i)}" y="${Y(v)}" width="1.5" height="${Y(0)-Y(v)}" fill="${m[i]?'#2E7D32':'#cfd4c4'}" style="--r:${r.toFixed(3)}"/>`});
  [['NAAQS',lN],['WHO',lW]].forEach(([s,v])=>{if(v)h+=`<line x1="${l}" x2="${W-5}" y1="${Y(v)}" y2="${Y(v)}" stroke="${COL[s]}" stroke-width="2" stroke-dasharray="7 5"/><text x="${W-8}" y="${Y(v)-4}" text-anchor="end" font-size="12" font-weight="700" fill="${COL[s]}">${s} annual ${v}</text>`});
+ h+=`<path id="runp" fill="none" stroke="#164D12" stroke-width="2.5"/><line id="cur" y1="10" y2="${Y(0)}" stroke="#164D12" stroke-width="1.5" stroke-dasharray="3 3"/><circle id="rdot" r="5" fill="#164D12"/><text id="rtxt" font-size="12" font-weight="700" fill="#164D12" opacity="0" style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round"></text>`;
  h+=`<g class="fadein"><line x1="${l}" x2="${W-5}" y1="${Y(avg)}" y2="${Y(avg)}" stroke="#164D12" stroke-width="3"/><text x="${l+6}" y="${Y(avg)-6}" font-weight="700" fill="#164D12" font-size="13">Annual average ${f1(avg)}</text></g>`;
- const el=$('annsvg');svg(el,h);el.classList.remove('squashed');clearTimeout(r3.t);r3.t=setTimeout(()=>el.classList.add('squashed'),700);
+ const el=$('annsvg');svg(el,h);el.classList.remove('squashed');startSweep(a,X,Y,lN,lW);
  $('avail').className='callout';$('avail').innerHTML=`<b>${valid.length} days</b> of data, comfortably above the <b>104 measurements</b> NAAQS requires before an annual average is valid. Continuous monitors make this easy; manual monitors often struggle.`;
  $('gauges').innerHTML=POL.map(p=>{const v=mean(series(p).filter((_,i)=>m[i])),n=STD.NAAQS.annual[p],w=STD.WHO.annual[p],mm=Math.max(v,n,w||0)*1.15;
   const mk=(x,c)=>x?`<div style="position:absolute;left:${x/mm*100}%;top:-4px;bottom:-4px;border-left:3px solid ${c}"></div>`:'';
@@ -110,7 +111,42 @@ function r3(){scnBar('scn3');polChips('polchips3');const a=series(S.p),m=mask('f
   <div class="muted"><span style="color:${COL.NAAQS}">▍</span>NAAQS ${n} ${ok?stamp(annualOK('NAAQS',p,v)):'?'}<br><span style="color:${COL.WHO}">▍</span>WHO ${w??'–'} ${ok?stamp(w==null?null:annualOK('WHO',p,v)):'?'}</div></div>`}).join('');
  const fN=POL.filter(p=>annualOK('NAAQS',p,mean(series(p)))===false),fW=POL.filter(p=>annualOK('WHO',p,mean(series(p)))===false);
  $('annread').innerHTML=`<b>Reading the results:</b> ${fW.length?`annual averages exceed the WHO guideline for <b>${fW.join(', ')}</b>`:'annual averages meet every WHO guideline'}; ${fN.length?`NAAQS is missed for <b>${fN.join(', ')}</b>, a hint about where policy should focus first`:'NAAQS annual limits are all met'}. SO₂ has no WHO annual guideline, so it shows N/A.`}
-$('avgbtn').onclick=()=>{const e=$('annsvg');e.classList.remove('squashed');void e.getBoundingClientRect();setTimeout(()=>e.classList.add('squashed'),80)};
+const SW={day:0,playing:true,hold:0,tok:0,prev:0,run:[],a:[],X:null,Y:null,lN:0,lW:null};
+const SW_DUR=4500;
+function runLoop(tok){let last=performance.now();
+ const tick=t=>{if(SW.tok!==tok||S.tab!==3)return;const dt=Math.min(t-last,80);last=t;
+  if(SW.playing){const svgEl=$('annsvg');
+   if(SW.day<N){SW.day=Math.min(N,SW.day+dt/SW_DUR*N);paintSweep();if(SW.day>=N&&svgEl)svgEl.classList.add('squashed')}
+   else{SW.hold+=dt;if(SW.hold>5000){if(svgEl)svgEl.classList.remove('squashed');SW.day=0;SW.prev=0;SW.hold=0;paintSweep()}}}
+  requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+function restartSweep(){const el=$('annsvg');if(el)el.classList.remove('squashed');
+ SW.day=0;SW.prev=0;SW.hold=0;SW.playing=true;SW.tok+=1;
+ if($('avgbtn'))$('avgbtn').textContent='⏸ Pause';if($('sweep'))$('sweep').value=0;
+ paintSweep();runLoop(SW.tok)}
+function startSweep(a,X,Y,lN,lW){let s=0;SW.run=a.map((v,i)=>(s+=v)/(i+1));
+ Object.assign(SW,{a,X,Y,lN,lW});restartSweep()}
+function paintSweep(){const svgEl=$('annsvg');if(!svgEl)return;
+ const d=Math.floor(SW.day),bars=svgEl.querySelectorAll('rect.sq');
+ const resetAll=d===0||d<SW.prev;
+ const lo=resetAll?0:Math.min(d,SW.prev),hi=resetAll?bars.length:Math.max(d,SW.prev);
+ for(let i=lo;i<hi&&i<bars.length;i++)bars[i].setAttribute('opacity',i<d?'1':'0.16');
+ SW.prev=d;
+ const {run,X,Y}=SW;let p='';for(let i=0;i<d;i+=Math.max(1,Math.floor(d/120)))p+=(p?'L':'M')+(X(i)+.75).toFixed(1)+' '+Y(run[i]).toFixed(1);
+ if(d>0)p+='L'+(X(d-1)+.75).toFixed(1)+' '+Y(run[d-1]).toFixed(1);
+ const runp=$('runp'),cur=$('cur'),rd=$('rdot'),rt=$('rtxt');
+ if(runp)runp.setAttribute('d',p);
+ if(cur){cur.setAttribute('x1',X(d));cur.setAttribute('x2',X(d))}
+ const rx=X(Math.max(d-1,0))+.75,ry=d>0?Y(run[d-1]):Y(0);
+ if(rd){rd.setAttribute('cx',rx);rd.setAttribute('cy',ry);rd.setAttribute('opacity',d>0?1:0)}
+ if(rt){const flip=rx>510;rt.setAttribute('x',flip?rx-9:rx+9);rt.setAttribute('y',Math.max(22,ry-7));rt.setAttribute('text-anchor',flip?'end':'start');rt.setAttribute('opacity',d>0&&d<N?1:0);rt.textContent=d>0?`Running avg: ${f1(run[d-1])} µg/m³`:''}
+ if($('sweep')&&SW.playing)$('sweep').value=d;
+ const r=d>0?run[d-1]:0,dt=new Date(2025,0,Math.max(d,1)),ds=dt.getDate()+' '+MN[dt.getMonth()];
+ const cmp=(n,l,c)=>l==null?'':`<span style="color:${c};font-weight:700">${n} limit ${l}: ${r<l?'below ✓':'above ✗'}</span>`;
+ const msg=d===0?'Press play, or drag the slider, to add days one by one.':d<20?'Only a few days in, so a single high or low day swings the average a lot.':d<180?'More days are added and the running average settles down.':d<N?'Late in the year the line barely moves: each new day changes the average less and less.':'All 365 days are in. The average is the same as pouring every bar into one level line: the <b>annual average</b>. Now compare it with the limits.';}
+$('avgbtn').onclick=()=>{if(SW.day>=N&&SW.hold>0){restartSweep();return}SW.playing=!SW.playing;$('avgbtn').textContent=SW.playing?'⏸ Pause':'▶ Play'};
+$('avgrep').onclick=()=>restartSweep();
+$('sweep').oninput=e=>{SW.playing=false;$('avgbtn').textContent='▶ Play';SW.day=+e.target.value;SW.hold=0;const el=$('annsvg');if(el)el.classList.toggle('squashed',SW.day>=N);paintSweep()};
+
 // ---------- 4 trap
 const BADM=[11,0,10,1,9,2],DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
 function trapPre(k,H){S.tk=k;S.tH=H;$('tk').value=k;$('tH').value=H;r4()}

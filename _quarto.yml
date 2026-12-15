@@ -3,6 +3,7 @@ project:
   resources:
     - AQI/**
     - Compliance/**
+    - FillingGaps/**
 
 book:
   title: "Air Quality Course"

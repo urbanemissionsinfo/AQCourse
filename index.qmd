@@ -21,19 +21,16 @@ Assess air quality against prescribed standards and understand how compliance is
 - [Concepts and methodology](./Compliance/index.html)
 - [Explore the tutorial](./notebooks/Air_Quality_Standards.html)
 
-### 3. Filling Data Gaps with Satellite Observations
+### 3. Filling Data Gaps with Satellite Observations and Modeling Results
 
-Explore how satellite observations can complement ground-based monitoring and help understand spatial patterns in air pollution.
+Explore how satellite observations and atmospheric model outputs can complement ground-based monitoring and help build a more complete picture of a city's air quality.
 
-[Explore the tutorial](./notebooks/Filling_Gaps_Satellite.html)
+**Learning materials:**
+- [Concepts and methodology](./FillingGaps/index.html)
+- [Python tutorial: Filling gaps with Satellite observations results](./notebooks/Filling_Gaps_Satellite.html)
+- [Python tutorial: Filling gaps with Modeling results](./notebooks/Filling_Gaps_Modeling.html)
 
-### 4. Filling Data Gaps with Atmospheric Models
-
-Understand how atmospheric model outputs can supplement monitoring observations and help build a more complete picture of air quality.
-
-[Explore the tutorial](./notebooks/Filling_Gaps_Modeling.html)
-
-### 5. Source Apportionment
+### 4. Source Apportionment
 
 Understand how different pollution sources contribute to ambient particulate matter concentrations and explore methods for estimating their contributions.
 
