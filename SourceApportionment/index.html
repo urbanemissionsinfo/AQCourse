@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who dirtied the air? Source apportionment</title>
+<!-- WhatsApp / Open Graph Social Media Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Who dirtied the air? Source apportionment">
+    <meta property="og:description" content="A detective story about source apportionment: working out how much of the pollution comes from each source.">
+    <meta property="og:url" content="https://urbanemissionsinfo.github.io/AQCourse/SourceApportionment" />
+    
+    <!-- The Thumbnail Image -->
+    <meta property="og:image" content="https://urbanemissionsinfo.github.io/AQI_bulletins/scrollytale/ue.jpeg" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    
+<link rel="icon" href="https://urbanemissions.info/wp-content/uploads/2016/04/cropped-Big_Grid_512-164D12-32x32.png" type="image/jpeg">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a href="https://urbanemissions.info">UrbanEmissions.Info</a><h1>Who dirtied the air?</h1>
+<p>A detective story about source apportionment: working out how much of the pollution comes from each source.</p></header>
+<nav role="tablist"></nav>
+<main>
+<section data-tab="The mystery haze">
+<h2>One haze, many culprits</h2>
+<p>You already know how to ask how much pollution there is, where it is and when it happens. To clean it up, you need one more answer: <b>who made it?</b></p>
+<p>Every dot below is a tiny PM2.5 particle. In the air they all look the same. Can you guess where they come from?</p>
+<svg id="city" viewBox="0 0 640 300" role="img" aria-label="A haze of particles; the glasses button reveals the sources"></svg>
+<button id="reveal">Put on detective glasses</button>
+<p id="legend" class="legend" hidden></p>
+<p>Splitting that grey haze into coloured shares is <b>source apportionment</b>. This city is a cartoon. Real cities are next.</p>
+</section>
+<section data-tab="Two detective methods">
+<h2>Start from the air, or start from the chimney</h2>
+<div class="chips"><button data-m="top" class="on">Top-down: receptor modeling</button><button data-m="bot">Bottom-up: emissions modeling</button></div>
+<svg id="method" viewBox="0 0 640 230" role="img" aria-label="Diagram of the chosen method"></svg>
+<div id="lab" hidden>
+<p class="formula"><span>Emissions</span> = <span>Activity</span> × <span>Emission factor</span></p>
+<p><b>Activity</b> is how much is going on, such as the number of vehicles. The <b>emission factor</b> is how much pollution one unit of that activity releases. Multiply them for every source. You can cut emissions by lowering either one.</p>
+<svg id="plume" viewBox="0 0 640 230" role="img" aria-label="Smoke from three sources dispersing in the air"></svg>
+<div id="bill"></div><div id="stack"></div><p id="total" aria-live="polite"></p>
+<p class="note">These are made-up round numbers to show the idea, not measured emission factors.</p></div>
+<p id="mtext"></p>
+<p>Neither is easy. Both need skilled people, data, laboratories or computers, and money, so only some institutions can do these studies. <a href="https://urbanemissions.info/wp-content/uploads/docs/Primer-What-is-Source-Apportionment-English.pdf">Read the primer</a>.</p>
+</section>
+<section data-tab="Open a case file">
+<h2>Real receptor studies from around the world</h2>
+<p>The World Health Organization <a href="https://www.who.int/data/gho/data/themes/air-pollution/source-apportionment-db">collected receptor modeling studies</a> from cities worldwide, done between 1990 and 2014. We start with Beijing in 2010. Then pick any city.</p>
+<div class="controls"><label>City <select id="wcity"></select></label><label>Study <select id="wstudy"></select></label></div>
+<div class="case"><svg id="wpie" viewBox="0 0 42 42" role="img" aria-label="Source shares"></svg><div id="wbars"></div></div>
+<p id="wnote" class="note">Loading the WHO database…</p>
+<p>A share becomes a concentration with one multiplication: <b>source µg/m³ = total PM2.5 × source share</b>. The WHO annual guideline is 5 µg/m³. In Beijing 2010, dust, the smallest named source, was already above it on its own.</p>
+</section>
+<section data-tab="India's city fingerprints">
+<h2>No two cities are alike</h2>
+<p>UrbanEmissions.Info used emissions modeling for Indian cities in the <a href="https://urbanemissions.info/india-apna/">APnA program</a>. It separates more sources than the WHO database, including brick kilns, diesel generators and <b>external</b> pollution that blows in from outside the city's airshed.</p>
+<div class="controls"><label>City <select id="a1"></select></label><label>Compare with <select id="a2"></select></label></div>
+<div class="pair"><div id="f1"></div><div id="f2"></div></div>
+<p id="anote" class="note">Loading the APnA data…</p>
+<p>Look for the biggest difference. A plan that works well in one city may do little in the other. <a href="https://urbanemissionsinfo.github.io/source_apportionment/index.html">See all the city pies</a>.</p>
+</section>
+<section data-tab="Rescue Mumbai">
+<h2>Your turn: can you bring Mumbai under the limit?</h2>
+<p>Mumbai's annual PM2.5 was 51.5 µg/m³ in 2018. India's standard (NAAQS) is 40. Choose how much to cut each source. An emissions study lets us test the future like this.</p>
+<div class="chips"><button data-p="none">No action</button><button data-p="plan">Notebook plan</button><button data-p="local">Cut all local sources fully</button></div>
+<div class="case"><div id="sliders"></div><div><svg id="tank" viewBox="0 0 220 260" role="img" aria-label="Mumbai PM2.5 level"></svg><p id="verdict" aria-live="polite">Loading…</p></div></div>
+<p>Would these cuts be practical? That is a real debate. Sea salt is natural, and external pollution needs help from places outside the city.</p>
+</section>
+<section data-tab="Case closed">
+<h2>What you now know</h2>
+<ul><li>Source apportionment splits pollution into shares from each source.</li>
+<li>Receptor modeling starts with particles collected from the air. Emissions modeling starts with what each source releases.</li>
+<li>Share × total PM2.5 gives each source's µg/m³.</li>
+<li>Source shares let us build scenarios and ask which actions could meet a standard.</li></ul>
+<p><b>Think about your street:</b> which sources can you see or smell? Which of them would not show up if you only looked out of the window?</p>
+<p><a class="cta" href="https://urbanemissionsinfo.github.io/AQCourse/notebooks/Source_Apportionment.html">Try it yourself: hands-on Python tutorial</a></p>
+</section>
+<button id="next">Next chapter</button>
+</main><script src="script.js"></script></body></html>
