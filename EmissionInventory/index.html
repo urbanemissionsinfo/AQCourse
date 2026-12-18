@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emission Inventories | Air Quality Course | UrbanEmissions.Info</title>
+<!-- WhatsApp / Open Graph Social Media Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Emission Inventories">
+    <meta property="og:description" content="How do we count every puff of pollution a city or a country releases in a year?">
+    <meta property="og:url" content="https://urbanemissionsinfo.github.io/AQCourse/EmissionInventory" />
+    
+    <!-- The Thumbnail Image -->
+    <meta property="og:image" content="https://urbanemissionsinfo.github.io/AQI_bulletins/scrollytale/ue.jpeg" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    
+<link rel="icon" href="https://urbanemissions.info/wp-content/uploads/2016/04/cropped-Big_Grid_512-164D12-32x32.png" type="image/jpeg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="hero"><div class="wrap hero-in"><div><p class="kicker">Air Quality Course · UrbanEmissions.Info</p>
+<h1>Emission Inventories</h1><p class="sub">How do we count every puff of pollution a city or a country releases in a year?</p></div>
+<a class="logo" href="https://urbanemissions.info" target="_blank" rel="noopener"><img src="UEinfo-logo_transp.png" alt="UrbanEmissions.Info"></a></div></header>
+<nav class="tabs" id="tabs"></nav>
+<main class="wrap">
+
+<section class="panel" data-title="1 · Tap vs Water Level">
+<h2>The tap and the bathtub</h2>
+<p>All course long we measured <b>concentration</b>: how much pollutant is in each cubic metre of air we breathe (µg/m³). But where does that pollution come from? <b>Emissions</b> are the amount a source pushes out, in kg or tonnes per day.</p>
+<p>Think of a bathtub. The <span class="em">tap</span> is emissions. The <span class="co">water level</span> is the concentration you breathe. Wind and rain are the drain. Move the sliders!</p>
+<div class="card"><svg id="tub" viewBox="0 0 520 260" role="img" aria-label="Bathtub analogy"></svg>
+<div class="ctrls"><label>Tap: emissions <b id="v-tap"></b><input id="tap" type="range" min="0" max="10" step=".5" value="4"></label>
+<label>Drain: wind &amp; rain <b id="v-drn"></b><input id="drn" type="range" min=".5" max="5" step=".25" value="2"></label></div>
+<p class="read">Concentration right now: <b id="conc">0</b> µg/m³ (arbitrary toy units)</p></div>
+<p class="note">Same tap, calm winter day (small drain) → the tub fills up. That is why a city can have dirtier air in winter even if emissions barely change. To understand <i>why</i> the air is dirty, we must count the tap: an <b>emission inventory</b>.</p>
+</section>
+
+<section class="panel" data-title="2 · Fundamental Equation">
+<h2>The Fundamental Equation of Emissions</h2>
+<p class="eqline"><b>Emissions = Activity × Emission Factor</b></p>
+<p><b>Activity</b> is how much a source does: kilometres driven, litres of fuel burnt, kilograms of waste burnt. The <b>Emission Factor</b> (EF) is the pollutant released per unit of activity, found through lab experiments and field studies.</p>
+<p class="ex">Example: a city has 20,000 vehicles at 20 km/h. The carbon monoxide (CO) EF is 2.7 g/km. How much CO does the city emit?</p>
+<div class="card"><svg id="road" viewBox="0 0 520 150"></svg>
+<div class="ctrls"><label>Vehicles <b id="v-n"></b><input id="nveh" type="range" min="1000" max="60000" step="1000" value="20000"></label>
+<label>Average speed <b id="v-sp"></b><input id="spd" type="range" min="5" max="60" step="5" value="20"></label>
+<label>CO emission factor <b id="v-ef"></b><input id="ef" type="range" min=".5" max="6" step=".1" value="2.7"></label></div>
+<div class="eq"><div><small>Activity</small><b id="e-act"></b></div><span>×</span><div><small>Emission Factor</small><b id="e-ef"></b></div><span>=</span><div class="hot"><small>Emission rate</small><b id="e-out"></b></div></div></div>
+<p class="note">With the defaults you get <b>1,080 kg of CO every hour</b>. Try a cleaner vehicle fleet (lower EF) or slower traffic and watch the answer change.</p>
+</section>
+
+<section class="panel" data-title="3 · City Inventory">
+<h2>Repeat for every source</h2>
+<p>If we repeat the exercise for every source, we build the city's CO emission inventory and see who the biggest polluter is. The vehicle row uses our real example. <b>The other rows are toy values for learning</b>, not measurements.</p>
+<div class="card"><div id="inv"></div><p class="read">City total: <b id="inv-tot"></b> kg of CO per hour</p></div>
+<p class="note">Challenge: halve the biggest source. Does the total fall by half? Now halve the smallest. This is how inventories tell policymakers where to act first, and it is the bottom-up route to source apportionment.</p>
+</section>
+
+<section class="panel" data-title="4 · UK Factories">
+<h2>The UK's National Atmospheric Emissions Inventory</h2>
+<p>A city total is a start, but better data lets us do much more. The UK's <a href="https://naei.energysecurity.gov.uk/air-pollutants/air-pollutant-emissions-data" target="_blank" rel="noopener">NAEI</a> lists the tonnes of CO emitted by each <b>point source</b> (a chimney or plant) in 2023. Bigger bubble, more CO.</p>
+<div class="card"><div class="mapwrap"><canvas id="map1"></canvas><div class="tip" id="tip1"></div></div>
+<p class="read" id="stat1">Loading data…</p><div id="sectors" class="sectors"></div></div>
+<p class="note">Click a sector bar to light up only those sites. Scroll or pinch to zoom, drag to pan.</p>
+</section>
+
+<section class="panel" data-title="5 · UK Grid">
+<h2>From points to a 1 km grid</h2>
+<p>Point sources are only part of the story: traffic, homes and farms are everywhere. Specialised models spread all emissions onto every <b>1 sq. km cell</b>, producing a <b>gridded emissions dataset</b> (GeoTIFF). Hover over the map to read a cell.</p>
+<div class="card"><div class="mapwrap"><canvas id="map2"></canvas><div class="tip" id="tip2"></div></div>
+<div class="ctrls row" id="cities"></div><label class="chk"><input type="checkbox" id="showpts"> Show point sources on top</label>
+<p class="read" id="stat2">Loading data…</p></div>
+<p class="note">Zoom into a city: every square is 1 km × 1 km. London glows red. Explore the <a href="https://naei.energysecurity.gov.uk/emissionsapp/" target="_blank" rel="noopener">UK Emissions Interactive Map</a>.</p>
+</section>
+
+<section class="panel" data-title="6 · Build Your Own">
+<h2>The recipe for an inventory</h2>
+<div class="steps" id="steps"></div>
+<h3>Other inventories to explore</h3>
+<ul class="links"><li><a href="https://www.epa.gov/air-emissions-inventories/get-air-emissions-data-0" target="_blank" rel="noopener">National Emission Inventory, US EPA</a></li>
+<li><a href="https://urbanemissions.info/india-emissions-inventory/" target="_blank" rel="noopener">India's Emission Inventory, UrbanEmissions.Info</a></li>
+<li><a href="https://edgar.jrc.ec.europa.eu/dataset_ap81" target="_blank" rel="noopener">EDGAR, global, European Commission</a></li></ul>
+<h3>Hands-on: build one yourself in Python</h3>
+<p>Ready to code? Follow the <a href="https://urbanemissionsinfo.github.io/AQCourse/notebooks/Emission_Inventories.html" target="_blank" rel="noopener">Emission Inventories Python tutorial</a> and build an emission inventory step by step with the same UK NAEI data.</p>
+<p class="note">Remember: <b>Emissions = Activity × Emission Factor</b>, repeated for every source, pollutant and place.</p>
+</section>
+</main>
+<footer class="wrap">© UrbanEmissions.Info · Air Quality Course</footer>
+<script src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/shapefile@0.6.6/dist/shapefile.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.2/proj4.js"></script>
+<script src="script.js"></script>
+</body></html>

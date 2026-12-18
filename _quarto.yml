@@ -4,6 +4,8 @@ project:
     - AQI/**
     - Compliance/**
     - FillingGaps/**
+    - SourceApportionment/**
+    - EmissionInventory/**
 
 book:
   title: "Air Quality Course"

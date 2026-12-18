@@ -34,13 +34,17 @@ Explore how satellite observations and atmospheric model outputs can complement 
 
 Understand how different pollution sources contribute to ambient particulate matter concentrations and explore methods for estimating their contributions.
 
-[Explore the tutorial](./notebooks/Source_Apportionment.html)
+**Learning materials:**
+- [Concepts and methodology](./SourceApportionment/index.html)
+- [Python tutorial](./notebooks/Source_Apportionment.html)
 
 ### 6. Emission Inventories
 
 Learn how emission inventories are developed, what information goes into them, and how they help quantify pollution emissions from different sources.
 
-[Explore the tutorial](./notebooks/Emission_Inventories.html)
+**Learning materials:**
+- [Concepts and methodology](./EmissionInventory/index.html)
+- [Explore the tutorial](./notebooks/Emission_Inventories.html)
 
 ### 7. How Many Monitors Are Needed in an Airshed?
 
